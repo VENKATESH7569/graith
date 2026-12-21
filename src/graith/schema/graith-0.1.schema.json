@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/darg-labs/graith/blob/main/src/graith/schema/graith-0.1.schema.json",
+  "title": "graith.toml manifest, format graith/0.1",
+  "description": "A robot skill bundle: policy payload, target, safety envelope, evaluation receipts and skill card. See docs/spec.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["graith", "name", "version", "summary", "when_to_use", "licence", "authors", "card", "skill_md", "policy", "target", "safety", "files"],
+  "properties": {
+    "graith": {"const": "0.1", "description": "Format version. graith/0.1 manifests say graith = \"0.1\"."},
+    "name": {"$ref": "#/$defs/name"},
+    "version": {"$ref": "#/$defs/semver"},
+    "summary": {"type": "string", "minLength": 10, "maxLength": 300},
+    "when_to_use": {"type": "string", "minLength": 10, "maxLength": 600, "description": "When an operator or an agent should invoke this skill, and when not."},
+    "licence": {"type": "string", "minLength": 1, "description": "SPDX expression for the bundle's own files."},
+    "authors": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "card": {"$ref": "#/$defs/path", "description": "Skill card prose (markdown) with at least a 'What it does' and a 'Limits' section."},
+    "skill_md": {"$ref": "#/$defs/path", "description": "Agent-readable SKILL.md (Agent Skills format)."},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Where the skill was developed and the commit its payload came from.",
+      "properties": {
+        "repo": {"type": "string", "format": "uri"},
+        "commit": {"$ref": "#/$defs/commit"},
+        "claims": {"type": "string", "format": "uri", "description": "The source repository's claim ledger."}
+      },
+      "required": ["repo", "commit"]
+    },
+    "policy": {"$ref": "#/$defs/policy"},
+    "target": {"$ref": "#/$defs/target"},
+    "safety": {"$ref": "#/$defs/safety"},
+    "evaluation": {"type": "array", "items": {"$ref": "#/$defs/evaluation"}},
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "SHA-256 of every file in the bundle except graith.toml and signatures/.",
+      "propertyNames": {"$ref": "#/$defs/path"},
+      "additionalProperties": {"$ref": "#/$defs/sha256"}
+    }
+  },
+  "$defs": {
+    "name": {"type": "string", "pattern": "^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$"},
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[A-Za-z0-9._/-]+$",
+      "description": "A relative POSIX path inside the bundle; no '..', no absolute paths."
+    },
+    "attr_path": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"},
+    "entry": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.]*:[A-Za-z_][A-Za-z0-9_.]*$"},
+    "policy": {
+      "type": "object",
+      "required": ["kind", "files"],
+      "properties": {
+        "kind": {"enum": ["sb3-ppo", "callable", "llm-planner", "lerobot", "scripted"]},
+        "files": {"type": "array", "items": {"$ref": "#/$defs/path"}, "description": "Payload files (also hashed in [files])."},
+        "description": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "sb3-ppo"}}},
+          "then": {
+            "required": ["format", "weights"],
+            "properties": {
+              "kind": true, "files": true, "description": true,
+              "format": {"enum": ["npz-mlp", "sb3-zip"]},
+              "weights": {"$ref": "#/$defs/path"},
+              "activation": {"enum": ["tanh", "relu"]},
+              "mask": {"type": "string", "pattern": "^(none|info\\.[A-Za-z0-9_.]+)$"},
+              "training": {"$ref": "#/$defs/path", "description": "Training record (hyperparameters, steps, selection seeds)."}
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"enum": ["callable", "scripted"]}}},
+          "then": {
+            "required": ["entry"],
+            "properties": {
+              "kind": true, "files": true, "description": true,
+              "entry": {"$ref": "#/$defs/entry"},
+              "python_path": {"type": "array", "items": {"$ref": "#/$defs/path"}, "description": "Bundle folders put on sys.path before the entry is imported."},
+              "options": {"type": "object", "description": "Keyword arguments for the entry point."}
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "llm-planner"}}},
+          "then": {
+            "required": ["endpoint", "model", "model_sha256", "prompt", "task_text", "action_index"],
+            "properties": {
+              "kind": true, "files": true, "description": true,
+              "endpoint": {"type": "string", "format": "uri", "description": "OpenAI-compatible base URL, e.g. http://127.0.0.1:8080/v1."},
+              "model": {"type": "string", "minLength": 1},
+              "model_sha256": {"$ref": "#/$defs/sha256"},
+              "model_source": {"type": "string", "description": "Where to get the exact weights file."},
+              "server": {"type": "string", "description": "Server build and flags the receipts used."},
+              "prompt": {"$ref": "#/$defs/path"},
+              "task_text": {"$ref": "#/$defs/attr_path", "description": "Attribute path on the environment that returns the task in English."},
+              "action_index": {"$ref": "#/$defs/attr_path", "description": "Attribute path that maps a skill name to an action index."},
+              "temperature": {"type": "number", "minimum": 0},
+              "seed": {"type": "integer"},
+              "max_tokens": {"type": "integer", "minimum": 1}
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "lerobot"}}},
+          "then": {
+            "required": ["repo_id", "revision"],
+            "properties": {
+              "kind": true, "files": true, "description": true,
+              "repo_id": {"type": "string"},
+              "revision": {"$ref": "#/$defs/commit"},
+              "policy_type": {"type": "string"},
+              "action_bridge": {"$ref": "#/$defs/entry", "description": "Maps continuous actions to the discrete actions the shield judges."}
+            },
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["package", "version", "source"],
+      "properties": {
+        "package": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "import": {"type": "string", "description": "Module to import so the environment IDs are registered."},
+        "source": {"type": "string", "minLength": 1, "description": "A pip requirement that installs exactly this version (a PyPI pin or git+URL@commit)."}
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["gymnasium", "robot-profile"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "gymnasium"}}},
+          "then": {
+            "required": ["env_ids", "provider", "spaces"],
+            "properties": {
+              "kind": true,
+              "env_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[A-Za-z0-9_./-]+-v[0-9]+$"}},
+              "provider": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/provider"}},
+              "spaces": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["observation", "action", "sha256"],
+                "properties": {
+                  "observation": {"type": "string"},
+                  "action": {"type": "string"},
+                  "sha256": {"$ref": "#/$defs/sha256", "description": "graith space fingerprint (docs/spec.md#space-fingerprint)."}
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "robot-profile"}}},
+          "then": {
+            "required": ["profile"],
+            "properties": {
+              "kind": true,
+              "profile": {"$ref": "#/$defs/path"},
+              "middleware": {"enum": ["ros2", "lerobot", "none"]}
+            },
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["require_shield"],
+      "properties": {
+        "rules": {"type": "array", "items": {"$ref": "#/$defs/path"}, "description": "haud rule files: .lp (ASP denials) or .txt (English, one rule per line)."},
+        "instance_rules": {"$ref": "#/$defs/attr_path", "description": "Attribute path on the environment that returns the rules of the current task instance, read after every reset."},
+        "fallback": {"enum": ["block", "first_safe", "random"], "description": "What the shield does with an unsafe action."},
+        "require_shield": {"type": "boolean", "description": "graith run and graith eval refuse to run without the shield."},
+        "shield": {"$ref": "#/$defs/provider", "description": "The haud build the envelope was checked with."},
+        "note": {"type": "string", "description": "Why there is no envelope, or what it does not cover."}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "source"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "source": {
+          "type": "string",
+          "pattern": "^(return|steps|(info|info_any|info_sum|info_max)\\.[A-Za-z0-9_.]+(/info\\.[A-Za-z0-9_.]+)?)$"
+        },
+        "scale": {"type": "number"},
+        "digits": {"type": "integer", "minimum": 0, "maximum": 6, "description": "Decimals shown on the card (default 1)."},
+        "description": {"type": "string"}
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "env_id", "seeds", "metrics", "headline", "results", "command", "deterministic", "packages"],
+      "properties": {
+        "id": {"$ref": "#/$defs/name"},
+        "env_id": {"type": "string"},
+        "seeds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["first", "last", "split"],
+          "properties": {
+            "first": {"type": "integer", "minimum": 0},
+            "last": {"type": "integer", "minimum": 0},
+            "split": {"enum": ["sealed", "selection", "dev"]},
+            "owner": {"type": "string", "description": "Whose seed split this is, e.g. the provider's seeds.py."}
+          }
+        },
+        "metrics": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/metric"}},
+        "headline": {"type": "string"},
+        "higher_is_better": {"type": "boolean"},
+        "results": {"$ref": "#/$defs/path"},
+        "command": {"type": "string"},
+        "deterministic": {"type": "boolean"},
+        "tolerance": {
+          "oneOf": [
+            {"type": "number", "minimum": 0},
+            {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}}
+          ]
+        },
+        "shielded": {"type": "boolean", "description": "Run behind the safety envelope during evaluation."},
+        "max_steps": {"type": "integer", "minimum": 1},
+        "packages": {"type": "object", "additionalProperties": {"type": "string"}},
+        "needs": {"type": "string", "description": "An external resource the re-run needs (for example a local model server). graith eval skips the evaluation unless --with-external is given."},
+        "reference": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "value", "source"],
+            "properties": {
+              "label": {"type": "string"},
+              "value": {"type": "string"},
+              "source": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

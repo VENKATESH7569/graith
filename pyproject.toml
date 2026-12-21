@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "graith"
+version = "0.1.0"
+description = "Package a robot skill as one verifiable bundle: policy, target, haud safety envelope, evaluation receipts and a skill card"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+authors = [{ name = "the Darg Labs contributors" }]
+requires-python = ">=3.10"
+# The format tools (new, pack, verify, scan, card, index, lock) need only these.
+dependencies = [
+    "jsonschema>=4.18",
+    "tomli>=2.0; python_version < '3.11'",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+keywords = ["robotics", "skills", "safety", "reproducibility", "gymnasium"]
+
+[project.optional-dependencies]
+# eval and run: environments and policies.
+run = ["numpy>=1.24", "gymnasium>=1.0"]
+# Signed receipts (Ed25519, offline).
+sign = ["cryptography>=42"]
+dev = ["pytest>=8", "ruff>=0.6", "numpy>=1.24", "gymnasium>=1.0", "cryptography>=42"]
+
+[project.scripts]
+graith = "graith.cli:main"
+
+[project.urls]
+Repository = "https://github.com/darg-labs/graith"
+Specification = "https://github.com/darg-labs/graith/blob/main/docs/spec.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/graith"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
