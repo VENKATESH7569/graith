@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use graith, please cite it as below."
+title: "graith: robot skill bundles with their safety rules and evidence"
+type: software
+authors:
+  - name: "the Darg Labs contributors"
+repository-code: "https://github.com/darg-labs/graith"
+license: "MIT OR Apache-2.0"
+version: "0.1.0"
+date-released: "2026-12-21"
+keywords:
+  - robotics
+  - robot skills
+  - reproducibility
+  - safety shield
+  - evaluation
+references:
+  - type: software
+    title: "haud: a safety shield for any robot policy"
+    authors:
+      - name: "the Darg Labs contributors"
+    repository-code: "https://github.com/darg-labs/haud"
+    notes: "graith enforces bundle safety envelopes with haud."

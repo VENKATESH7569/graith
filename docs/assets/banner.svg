@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="t d">
+<title id="t">graith: Darg Labs</title><desc id="d">Robot skill bundles from Darg Labs. A crate opens and three things rise out of it together: a policy, a safety shield and an evaluation receipt.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="0.55" stop-color="#111a33"/><stop offset="1" stop-color="#1a1530"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffb547" stop-opacity="0.85"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7fe0d0" stop-opacity="0.85"/><stop offset="1" stop-color="#7fe0d0" stop-opacity="0"/></radialGradient>
+<linearGradient id="amb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd590"/><stop offset="1" stop-color="#ff9a2a"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#2a3a66" stroke-width="0.6" opacity="0.55"/></pattern>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="0.45" stop-color="#000"/><stop offset="0.62" stop-color="#fff"/></linearGradient>
+<mask id="floormask" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="360"><rect width="1280" height="360" fill="url(#fade)"/></mask>
+<clipPath id="above"><rect x="700" y="0" width="560" height="196"/></clipPath>
+<style>
+.title{font:700 64px "Inter","Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#f4efe6;letter-spacing:-1px}
+.sub{font:500 22px "Inter","Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#c9c3d9}
+.def{font:italic 400 17px Georgia,"Times New Roman",serif;fill:#9a93b5}
+.tag{font:600 13px "JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;fill:#7fe0d0;letter-spacing:2px}
+.mark{font:600 13px "JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;fill:#c9c3d9;letter-spacing:2px}
+.lbl{font:500 11px "JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;fill:#9a93b5;letter-spacing:.5px}
+.crate{fill:#1d2a4f;stroke:#3b4f85;stroke-width:1.2}
+.static{display:none}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.pulse{animation:pulse 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important}
+.anim{display:none}
+.static{display:inline}
+}
+</style>
+</defs>
+<rect width="1280" height="360" fill="url(#bg)"/>
+<polyline points="0,300.0 20,308.4 40,315.5 60,320.4 80,322.5 100,321.9 120,319.1 140,315.2 160,311.0 180,307.8 200,306.0 220,305.9 240,307.0 260,308.6 280,309.7 300,309.5 320,307.2 340,302.7 360,296.3 380,289.0 400,281.8 420,276.0 440,272.6 460,272.3 480,274.9 500,280.1 520,286.8 540,293.9 560,300.1 580,304.6 600,307.0 620,307.5 640,306.6 660,305.2 680,304.3" fill="none" stroke="#b48ead" stroke-width="0.8" opacity="0.050"/>
+<polyline points="0,298.0 20,302.1 40,303.3 60,301.7 80,297.9 100,292.8 120,287.7 140,283.6 160,281.0 180,280.2 200,280.7 220,281.9 240,282.8 260,282.5 280,280.2 300,276.0 320,270.2 340,263.6 360,257.3 380,252.6 400,250.4 420,251.2 440,255.0 460,261.2 480,268.7 500,276.4 520,283.0 540,287.7 560,290.1 580,290.3 600,288.9 620,287.0 640,285.4 660,285.1 680,286.3" fill="none" stroke="#b48ead" stroke-width="0.8" opacity="0.062"/>
+<polyline points="0,282.8 20,280.1 40,275.1 60,269.1 80,263.0 100,258.1 120,254.9 140,253.7 160,253.9 180,255.0 200,255.9 220,255.8 240,254.0 260,250.3 280,245.2 300,239.5 320,234.3 340,230.7 360,229.6 380,231.6 400,236.4 420,243.4 440,251.5 460,259.5 480,266.3 500,270.8 520,272.8 540,272.5 560,270.5 580,267.8 600,265.4 620,264.1 640,264.4 660,266.1 680,268.7" fill="none" stroke="#b48ead" stroke-width="0.8" opacity="0.074"/>
+<polyline points="0,250.9 20,244.0 40,237.2 60,231.7 80,228.2 100,226.7 120,227.0 140,228.3 160,229.5 180,229.9 200,228.7 220,225.8 240,221.6 260,216.9 280,212.7 300,210.3 320,210.3 340,213.1 360,218.7 380,226.3 400,234.8 420,242.9 440,249.4 460,253.5 480,254.9 500,253.8 520,250.9 540,247.2 560,243.9 580,241.6 600,241.0 620,241.8 640,243.6 660,245.4 680,246.3" fill="none" stroke="#b48ead" stroke-width="0.8" opacity="0.086"/>
+<polyline points="0,210.5 20,204.7 40,201.1 60,199.8 80,200.4 100,202.1 120,204.0 140,205.0 160,204.6 180,202.6 200,199.4 220,195.7 240,192.6 260,191.1 280,192.0 300,195.7 320,201.8 340,209.7 360,218.2 380,226.0 400,232.0 420,235.4 440,235.9 460,233.8 480,229.9 500,225.2 520,220.9 540,217.7 560,216.3 580,216.4 600,217.5 620,218.8 640,219.4 660,218.3 680,215.1" fill="none" stroke="#b48ead" stroke-width="0.8" opacity="0.098"/>
+<polyline points="0,174.1 20,173.2 40,174.4 60,176.9 80,179.5 100,181.4 120,182.0 140,180.9 160,178.7 180,175.9 200,173.7 220,173.1 240,174.6 260,178.7 280,185.1 300,193.0 320,201.2 340,208.5 360,213.8 380,216.2 400,215.7 420,212.5 440,207.5 460,201.8 480,196.5 500,192.6 520,190.4 540,190.0 560,190.8 580,191.9 600,192.4 620,191.5 640,188.6 660,183.9 680,178.0" fill="none" stroke="#b48ead" stroke-width="0.8" opacity="0.110"/>
+<polyline points="0,149.5 20,152.9 40,156.5 60,159.3 80,160.8 100,160.7 120,159.3 140,157.4 160,155.8 180,155.7 200,157.7 220,162.0 240,168.3 260,175.9 280,183.6 300,190.1 320,194.3 340,195.7 360,194.0 380,189.6 400,183.6 420,176.9 440,170.9 460,166.4 480,163.8 500,163.2 520,163.9 540,165.1 560,165.9 580,165.3 600,163.0 620,159.1 640,154.1 660,148.9 680,144.8" fill="none" stroke="#b48ead" stroke-width="0.8" opacity="0.122"/>
+<polyline points="0,134.9 20,138.7 40,141.1 60,141.7 80,141.0 100,139.6 120,138.6 140,138.7 160,140.8 180,145.0 200,150.9 220,157.9 240,164.8 260,170.3 280,173.5 300,173.7 320,170.8 340,165.4 360,158.4 380,151.0 400,144.4 420,139.5 440,136.8 460,136.2 480,137.2 500,138.8 520,140.0 540,140.1 560,138.6 580,135.6 600,131.6 620,127.5 640,124.4 660,123.4 680,125.0" fill="none" stroke="#b48ead" stroke-width="0.8" opacity="0.134"/>
+<polyline points="0,122.5 20,123.8 40,123.5 60,122.5 80,121.5 100,121.6 120,123.5 140,127.3 160,132.6 180,138.8 200,144.7 220,149.2 240,151.2 260,150.2 280,146.2 300,139.8 320,132.1 340,124.1 360,117.3 380,112.3 400,109.8 420,109.6 440,111.1 460,113.3 480,115.3 500,116.3 520,115.7 540,113.6 560,110.5 580,107.4 600,105.3 620,105.2 640,107.5 660,112.5 680,119.6" fill="none" stroke="#b48ead" stroke-width="0.8" opacity="0.146"/>
+
+<g mask="url(#floormask)"><rect width="1280" height="360" fill="url(#grid)"/></g>
+<ellipse cx="985" cy="318" rx="170" ry="16" fill="#0b1020" opacity="0.55"/>
+<!-- crate interior (the open top) -->
+<polygon points="905,168 1115,168 1065,198 855,198" fill="#0d1428" stroke="#3b4f85" stroke-width="1"/>
+<!-- lid: closed, then hinged open behind the contents -->
+<g class="anim"><polygon points="905,168 1115,168 1065,198 855,198" fill="#24345f" stroke="#3b4f85" stroke-width="1.2"><animate attributeName="points" dur="12s" repeatCount="indefinite" values="905,168 1115,168 1065,198 855,198;905,168 1115,168 1112,92 902,92;905,168 1115,168 1112,92 902,92;905,168 1115,168 1112,92 902,92;905,168 1115,168 1112,92 902,92;905,168 1115,168 1065,198 855,198" keyTimes="0;0.12;0.22;0.78;0.88;1"/></polygon></g>
+<g class="static"><polygon points="905,168 1115,168 1112,92 902,92" fill="#24345f" stroke="#3b4f85" stroke-width="1.2"/></g>
+<!-- contents rising out of the crate -->
+<g clip-path="url(#above)">
+<g class="anim">
+<g id="policy"><g><animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite" values="0 120;0 120;0 0;0 0;0 120;0 120" keyTimes="0;0.12;0.22;0.78;0.88;1" calcMode="spline" keySplines="0 0 1 1;.3 0 .2 1;0 0 1 1;.6 0 .8 1;0 0 1 1"/>
+<circle cx="900" cy="118" r="34" fill="url(#glow2)" opacity="0.5"/>
+<rect x="872" y="92" width="56" height="54" rx="8" fill="#13203f" stroke="#7fe0d0" stroke-width="1.5"/>
+<g stroke="#7fe0d0" stroke-width="1" opacity="0.8"><path d="M886,104 L914,110 M886,104 L914,128 M886,119 L914,110 M886,119 L914,128 M886,134 L914,110 M886,134 L914,128"/></g>
+<g fill="#7fe0d0"><circle cx="886" cy="104" r="3.5"/><circle cx="886" cy="119" r="3.5"/><circle cx="886" cy="134" r="3.5"/><circle cx="914" cy="110" r="3.5"/><circle cx="914" cy="128" r="3.5"/></g>
+</g></g>
+<g id="shield"><g><animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite" values="0 130;0 130;0 0;0 0;0 130;0 130" keyTimes="0;0.12;0.22;0.78;0.88;1" calcMode="spline" keySplines="0 0 1 1;.3 0 .2 1;0 0 1 1;.6 0 .8 1;0 0 1 1"/>
+<circle cx="985" cy="104" r="40" fill="url(#glow)" opacity="0.45"/>
+<path d="M985,70 L1013,80 V102 C1013,121 1001,133 985,140 C969,133 957,121 957,102 V80 Z" fill="#2b2146" stroke="url(#amb)" stroke-width="2.2"/>
+<text x="985" y="110" text-anchor="middle" style="font:700 15px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#ffb547">:-</text>
+</g></g>
+<g id="receipt"><g><animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite" values="0 140;0 140;0 0;0 0;0 140;0 140" keyTimes="0;0.12;0.22;0.78;0.88;1" calcMode="spline" keySplines="0 0 1 1;.3 0 .2 1;0 0 1 1;.6 0 .8 1;0 0 1 1"/>
+<path d="M1046,84 H1098 V140 L1090,135 L1082,140 L1074,135 L1066,140 L1058,135 L1050,140 L1046,137 Z" fill="#f4efe6" opacity="0.92"/>
+<g stroke="#5a5470" stroke-width="1.6" stroke-linecap="round"><path d="M1054,96 H1088 M1054,105 H1080 M1054,114 H1086"/></g>
+<text x="1054" y="128" style="font:600 7.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#5a5470">sha256 ✓</text>
+<g class="pulse"><circle cx="1100" cy="88" r="9" fill="#0b1020"/><path d="M1095,88 l3.5,3.5 l6,-7" fill="none" stroke="#7fe0d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g></g>
+</g>
+<g class="static">
+<g><g>
+<circle cx="900" cy="118" r="34" fill="url(#glow2)" opacity="0.5"/>
+<rect x="872" y="92" width="56" height="54" rx="8" fill="#13203f" stroke="#7fe0d0" stroke-width="1.5"/>
+<g stroke="#7fe0d0" stroke-width="1" opacity="0.8"><path d="M886,104 L914,110 M886,104 L914,128 M886,119 L914,110 M886,119 L914,128 M886,134 L914,110 M886,134 L914,128"/></g>
+<g fill="#7fe0d0"><circle cx="886" cy="104" r="3.5"/><circle cx="886" cy="119" r="3.5"/><circle cx="886" cy="134" r="3.5"/><circle cx="914" cy="110" r="3.5"/><circle cx="914" cy="128" r="3.5"/></g>
+</g></g>
+<g><g>
+<circle cx="985" cy="104" r="40" fill="url(#glow)" opacity="0.45"/>
+<path d="M985,70 L1013,80 V102 C1013,121 1001,133 985,140 C969,133 957,121 957,102 V80 Z" fill="#2b2146" stroke="url(#amb)" stroke-width="2.2"/>
+<text x="985" y="110" text-anchor="middle" style="font:700 15px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#ffb547">:-</text>
+</g></g>
+<g><g>
+<path d="M1046,84 H1098 V140 L1090,135 L1082,140 L1074,135 L1066,140 L1058,135 L1050,140 L1046,137 Z" fill="#f4efe6" opacity="0.92"/>
+<g stroke="#5a5470" stroke-width="1.6" stroke-linecap="round"><path d="M1054,96 H1088 M1054,105 H1080 M1054,114 H1086"/></g>
+<text x="1054" y="128" style="font:600 7.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#5a5470">sha256 ✓</text>
+<g class="pulse"><circle cx="1100" cy="88" r="9" fill="#0b1020"/><path d="M1095,88 l3.5,3.5 l6,-7" fill="none" stroke="#7fe0d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g></g>
+</g>
+</g>
+<!-- crate body -->
+<polygon class="crate" points="855,198 1065,198 1065,302 855,302"/>
+<polygon points="1065,198 1115,168 1115,272 1065,302" fill="#17223f" stroke="#3b4f85" stroke-width="1.2"/>
+<g stroke="#3b4f85" stroke-width="1" opacity="0.7"><path d="M855,232 H1065 M855,268 H1065"/></g>
+<rect x="912" y="236" width="96" height="28" rx="4" fill="#2b2146" stroke="#b48ead" stroke-width="1.2"/>
+<text x="960" y="255" text-anchor="middle" style="font:600 12px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f4efe6">graith.toml</text>
+<circle class="pulse" cx="1090" cy="236" r="4" fill="#b48ead"/>
+<!-- a verify pass: a check light runs across the manifest -->
+<path d="M862,284 H1058" stroke="#7fe0d0" stroke-width="1" stroke-dasharray="2 6" opacity="0.35"/>
+<g class="anim"><circle r="10" fill="url(#glow2)" opacity="0.8"/><circle r="2.5" fill="#7fe0d0"/><animateMotion dur="12s" repeatCount="indefinite" path="M862,284 H1058" keyPoints="0;0;1;1" keyTimes="0;0.25;0.7;1" calcMode="linear"/></g>
+<!-- labels -->
+<g class="anim"><g><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.18;0.26;0.76;0.82;1"/>
+<text class="lbl" x="900" y="62" text-anchor="middle">policy</text>
+<text class="lbl" x="985" y="56" text-anchor="middle">haud rules</text>
+<text class="lbl" x="1072" y="62" text-anchor="middle">receipt</text>
+</g>
+</g>
+<g class="static">
+<text class="lbl" x="900" y="62" text-anchor="middle">policy</text>
+<text class="lbl" x="985" y="56" text-anchor="middle">haud rules</text>
+<text class="lbl" x="1072" y="62" text-anchor="middle">receipt</text>
+</g>
+<text class="lbl" x="985" y="342" text-anchor="middle">one bundle · every file pinned by sha256</text>
+<svg x="64" y="30" width="44" height="44" viewBox="0 0 512 512" aria-hidden="true"><defs>
+<linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="0.6" stop-color="#121b36"/><stop offset="1" stop-color="#1a1530"/></linearGradient>
+<linearGradient id="lgam" x1="0" x2="0" y1="70" y2="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd590"/><stop offset="1" stop-color="#ff9a2a"/></linearGradient>
+<linearGradient id="lgtl" x1="0" x2="0" y1="96" y2="412" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a8f0e4"/><stop offset="1" stop-color="#5cc9b8"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#lgbg)"/>
+<circle cx="98" cy="98" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="98" cy="156" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="98" cy="214" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="98" cy="272" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="98" cy="330" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="98" cy="388" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="156" cy="98" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="156" cy="156" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="156" cy="214" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="156" cy="272" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="156" cy="330" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="156" cy="388" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="214" cy="98" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="214" cy="156" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="214" cy="214" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="214" cy="272" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="214" cy="330" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="214" cy="388" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="272" cy="98" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="272" cy="156" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="272" cy="214" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="272" cy="272" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="272" cy="330" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="272" cy="388" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="330" cy="98" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="330" cy="156" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="330" cy="214" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="330" cy="272" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="330" cy="330" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="330" cy="388" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="388" cy="98" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="388" cy="156" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="388" cy="214" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="388" cy="272" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="388" cy="330" r="6" fill="#3b4f85" opacity="0.8"/><circle cx="388" cy="388" r="6" fill="#3b4f85" opacity="0.8"/>
+<path d="M342 120 V334 A54 54 0 0 1 288 388 H224 A54 54 0 0 1 170 334 V298 A54 54 0 0 1 224 244 H342" fill="none" stroke="url(#lgtl)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="342" cy="110" r="40" fill="#0b1020"/>
+<circle cx="342" cy="110" r="31" fill="url(#lgam)"/></svg>
+
+<text class="mark" x="120" y="57">DARG LABS</text>
+<text class="tag" x="64" y="116">ROBOT SKILLS · SAFETY ENVELOPE · RECEIPTS · PYTHON</text>
+<text class="title" x="60" y="188">graith</text>
+<text class="sub" x="64" y="230">A robot skill isn’t shipped until its safety</text>
+<text class="sub" x="64" y="260">rules and its evidence ship with it.</text>
+<text class="def" x="64" y="336">graith (Scots), n. gear, tackle; the kit for the job.</text>
+</svg>
