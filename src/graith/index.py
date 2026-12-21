@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +29,22 @@ def _envelope(saf: dict[str, Any]) -> str:
     return f"haud, {req}: {' + '.join(parts)}, {saf.get('fallback', 'first_safe')}"
 
 
+def first_bullet(text: str) -> str:
+    """The first list item of a markdown section, joined onto one line, without emphasis."""
+    item: list[str] = []
+    for line in text.splitlines():
+        if re.match(r"^\s*[-*]\s+", line):
+            if item:
+                break
+            item.append(re.sub(r"^\s*[-*]\s+", "", line))
+        elif item and line.strip():
+            item.append(line.strip())
+        elif item:
+            break
+    out = " ".join(item) if item else text.strip().split("\n")[0]
+    return out.replace("**", "").replace("|", "\\|")
+
+
 def entry(path: Path) -> dict[str, Any]:
     b = open_bundle(path)
     try:
@@ -50,7 +67,7 @@ def entry(path: Path) -> dict[str, Any]:
                     "receipt": ev["results"],
                 })
         limits = sections((b.root / m["card"]).read_text(encoding="utf-8")).get("Limits", "")
-        first_limit = next((ln.lstrip("-* ").strip() for ln in limits.splitlines() if ln.strip()), "")
+        first_limit = first_bullet(limits)
         return {
             "name": m["name"], "version": m["version"], "summary": m["summary"],
             "when_to_use": m["when_to_use"], "licence": m["licence"],

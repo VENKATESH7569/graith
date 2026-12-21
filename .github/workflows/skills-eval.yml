@@ -1,0 +1,43 @@
+name: Skills eval
+
+# The registry check: re-run every bundle's declared evaluations with the
+# exact provider packages it pins, and fail if any receipt does not
+# reproduce. Evaluations that need an external resource (a local model
+# server) are skipped and reported. Runs when skills/ or the runtime changes.
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", "src/graith/evaluate.py", "src/graith/policies.py", "src/graith/shield.py",
+            "src/graith/envs.py", ".github/workflows/skills-eval.yml"]
+  pull_request:
+    paths: ["skills/**", "src/graith/evaluate.py", "src/graith/policies.py", "src/graith/shield.py",
+            "src/graith/envs.py", ".github/workflows/skills-eval.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    name: graith eval ${{ matrix.skill }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: [popgen-commute-ppo, waremax-auction-dispatch, rus-warehouse-scripted, haud-llm-planner-warehouse]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install graith
+        run: pip install -e ".[run]"
+      - name: Verify and scan
+        run: |
+          graith verify skills/${{ matrix.skill }}
+          graith scan skills/${{ matrix.skill }}
+      - name: Install the pinned providers (built from source; needs Rust, preinstalled on the runner)
+        run: graith deps skills/${{ matrix.skill }} | while read -r req; do pip install "$req"; done
+      - name: Re-run the evaluations and compare with the receipts
+        run: graith eval skills/${{ matrix.skill }} --jobs 4

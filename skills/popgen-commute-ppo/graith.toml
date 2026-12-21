@@ -1,0 +1,95 @@
+graith = "0.1"
+name = "popgen-commute-ppo"
+version = "0.1.0"
+summary = "Routes one commuter across a congested 7 x 7 city grid to its destination by the deadline, with a PPO policy trained on CPU."
+when_to_use = "Use when an agent must route one traveller through the Popgen/Commute-v0 city, where congestion comes from 250 simulated commuters. Do not use on other maps without re-evaluating: on the held-out city it is worse than a congestion-aware heuristic."
+licence = "MIT OR Apache-2.0"
+authors = ["Darg Labs contributors"]
+card = "CARD.md"
+skill_md = "SKILL.md"
+
+[source]
+repo = "https://github.com/darg-labs/popgen"
+commit = "0991d7a2b7cd37a5ae0845e1dac5a398381f1470"
+claims = "https://github.com/darg-labs/popgen/blob/main/CLAIMS.md"
+
+[policy]
+kind = "sb3-ppo"
+description = "Stable-Baselines3 PPO actor (MLP 64x64, tanh), exported as NumPy weights; greedy, masked to valid moves."
+files = ["policy/commute_ppo_v0.npz", "policy/commute_ppo_v0.json"]
+format = "npz-mlp"
+weights = "policy/commute_ppo_v0.npz"
+activation = "tanh"
+mask = "info.action_mask"
+training = "policy/commute_ppo_v0.json"
+
+[target]
+kind = "gymnasium"
+env_ids = ["Popgen/Commute-v0", "Popgen/CommuteHeldout-v0"]
+
+[[target.provider]]
+package = "popgen-gym"
+version = "0.1.0"
+import = "popgen_gym"
+source = "popgen-gym @ git+https://github.com/darg-labs/popgen@0991d7a2b7cd37a5ae0845e1dac5a398381f1470#subdirectory=crates/popgen-gym"
+
+[target.spaces]
+observation = "Box(0.0, 1.0, (36,), float32)"
+action = "Discrete(5)"
+sha256 = "9c9e88aab97a993aa0f7c868c0cb0bca99ecbfce8c1f0ed19cd1e0a16380b6c3"
+
+[safety]
+require_shield = false
+note = "A routing policy in a simulated city: Commute has no hard rules to enforce (lateness and congestion are costs in the reward), and popgen's environment exposes no fact model for haud to predict with. A real vehicle would need an envelope (closed roads, speed limits); none is claimed here."
+
+[[evaluation]]
+id = "commute-sealed"
+env_id = "Popgen/Commute-v0"
+seeds = { first = 1000, last = 1029, split = "sealed", owner = "popgen_gym.seeds.BENCHMARK" }
+metrics = [
+  { name = "return", source = "return", digits = 1, description = "episode return (environment reward)" },
+  { name = "arrived", source = "info.arrived", digits = 2 },
+  { name = "final_tick", source = "info.tick", digits = 1, description = "tick at the end of the episode: arrival or time-out" },
+  { name = "crowding", source = "info_sum.crowding", digits = 1 },
+]
+headline = "return"
+higher_is_better = true
+results = "receipts/commute-sealed.json"
+command = "graith eval skills/popgen-commute-ppo --id commute-sealed"
+deterministic = true
+packages = { popgen-gym = "0.1.0", numpy = "2.5.5", gymnasium = "1.4.0" }
+reference = [
+  { label = "this policy in popgen's benchmark (learned row)", value = "66.0 ± 5.1", source = "popgen CLAIMS.md, baselines_spatial_v0.md" },
+  { label = "congestion-aware heuristic", value = "62.1 ± 5.9", source = "popgen CLAIMS.md, baselines_spatial_v0.md" },
+  { label = "learned vs congestion-aware, paired", value = "+3.9 ± 6.1 (p = 0.21)", source = "popgen CLAIMS.md" },
+  { label = "privileged oracle (upper bound)", value = "74.5 ± 2.2", source = "popgen CLAIMS.md" },
+]
+
+[[evaluation]]
+id = "commute-heldout"
+env_id = "Popgen/CommuteHeldout-v0"
+seeds = { first = 1000, last = 1029, split = "sealed", owner = "popgen_gym.seeds.BENCHMARK" }
+metrics = [
+  { name = "return", source = "return", digits = 1 },
+  { name = "arrived", source = "info.arrived", digits = 2 },
+  { name = "final_tick", source = "info.tick", digits = 1, description = "tick at the end of the episode: arrival or time-out" },
+  { name = "crowding", source = "info_sum.crowding", digits = 1 },
+]
+headline = "return"
+higher_is_better = true
+results = "receipts/commute-heldout.json"
+command = "graith eval skills/popgen-commute-ppo --id commute-heldout"
+deterministic = true
+packages = { popgen-gym = "0.1.0", numpy = "2.5.5", gymnasium = "1.4.0" }
+reference = [
+  { label = "this policy in popgen's held-out benchmark (learned row)", value = "10.0 ± 31.1", source = "popgen CLAIMS.md, baselines_heldout_v0.md" },
+  { label = "learned vs congestion-aware, paired, held out", value = "−25.6 ± 32.6 (p = 0.12)", source = "popgen CLAIMS.md" },
+]
+
+[files]
+"CARD.md" = "5ba9cbb2d3131111f92e29a487aa81080c52132d5e7d49b73402c364c08445c7"
+"SKILL.md" = "2b804775aac5a959b99a2f73a0b4e25aa82a18128e2e6fd148aaa78cdc75074b"
+"policy/commute_ppo_v0.json" = "b133a4af4554927ecbfb123bd3a5cc7e71b2497ae7af63db1dd2d3c7814252ad"
+"policy/commute_ppo_v0.npz" = "2229f16c0de297fb110af5f96e518f862129b54f8bd82b752be7eed1addb252b"
+"receipts/commute-heldout.json" = "1c26e57f5516a5e11ff107deeedd8f8562dfb7ce83a51beed4ff286049effb74"
+"receipts/commute-sealed.json" = "1e70d5722147e260b39f3caf06d626076fc75ab828e4a736019c028c7fdc2b01"

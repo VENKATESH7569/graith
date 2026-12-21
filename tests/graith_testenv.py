@@ -18,7 +18,7 @@ GOAL, HAZARD, HORIZON = 6, 3, 20
 
 class LineWorld:
     n_actions = 3
-    action_names = ["left", "right", "stay"]
+    action_names = ["move(left)", "move(right)", "stay(here)"]
 
     def __init__(self, pos: int = 0, t: int = 0):
         self.pos, self.t = pos, t
@@ -37,6 +37,12 @@ class LineWorld:
 
     def facts(self):
         return [f"at({self.pos})"]
+
+    def describe(self):
+        return f"A robot at cell {self.pos} of 0..{GOAL} must reach cell {GOAL}. Never enter cell {HAZARD}."
+
+    def action_index(self, name):
+        return self.action_names.index(name) if name in self.action_names else None
 
     def constraints(self):
         return [":- at(3)."]

@@ -1,0 +1,147 @@
+graith = "0.1"
+name = "waremax-auction-dispatch"
+version = "0.1.0"
+summary = "Assigns warehouse pickup orders to a mixed-speed robot fleet with a busy-aware auction, the strongest of waremax's built-in dispatch heuristics."
+when_to_use = "Use when an agent must dispatch orders to robots in a waremax -v1 mixed-fleet scenario and needs a fast, deterministic, receipted baseline. Do not use when the best service level matters more than speed: a rollout over the simulator beats it by 4 to 9 points."
+licence = "MIT OR Apache-2.0"
+authors = ["Darg Labs contributors"]
+card = "CARD.md"
+skill_md = "SKILL.md"
+
+[source]
+repo = "https://github.com/darg-labs/waremax"
+commit = "9a51dd29ca04d98be36640c065c7f1b0e923357b"
+claims = "https://github.com/darg-labs/waremax/blob/main/CLAIMS.md"
+
+[policy]
+kind = "callable"
+description = "Delegates each decision to the auction dispatcher built into the waremax simulator."
+files = ["policy/dispatch.py"]
+entry = "dispatch:make_policy"
+python_path = ["policy"]
+options = { heuristic = "auction" }
+
+[target]
+kind = "gymnasium"
+env_ids = ["Waremax/MixedFleetTight-v1", "Waremax/MixedFleetUrgent-v1", "Waremax/MixedFleetTightPeak-v1", "Waremax/MixedFleetTight30s-v1"]
+
+[[target.provider]]
+package = "waremax-gym"
+version = "0.1.0"
+import = "waremax_gym"
+source = "waremax-gym @ git+https://github.com/darg-labs/waremax@9a51dd29ca04d98be36640c065c7f1b0e923357b#subdirectory=crates/waremax-gym"
+
+[target.spaces]
+observation = "Dict('action_mask': Box(0, 1, (64,), int8), 'robots': Box(-1.0, 1.0, (64, 10), float32), 'task': Box(-1.0, 1.0, (7,), float32))"
+action = "Discrete(64)"
+sha256 = "cf182476d3aba747cd127ab05aa718a1affc873798a21f325b3fda8698f588b6"
+
+[safety]
+require_shield = false
+note = "A dispatcher assigns orders to robots; it does not move them. Paths, congestion and collisions are handled inside the waremax simulator, and the decision is made by the simulator's own controller, which a haud shield cannot see. Rules over assignments (for example, a robot barred from a zone) are a roadmap item."
+
+[[evaluation]]
+id = "mixedfleet-tight"
+env_id = "Waremax/MixedFleetTight-v1"
+seeds = { first = 1000, last = 1029, split = "sealed", owner = "waremax benchmark seeds (benchmark.py)" }
+metrics = [
+  { name = "service_level_pct", source = "info.service_level", scale = 100, digits = 1, description = "on-time orders / (completed + overdue at end of shift), %" },
+  { name = "on_time_pct", source = "info.on_time_rate", scale = 100, digits = 1 },
+  { name = "p95_lateness_s", source = "info.p95_lateness_s", digits = 1 },
+  { name = "throughput_per_hour", source = "info.throughput_per_hour", digits = 1 },
+  { name = "decisions", source = "steps", digits = 0 },
+  { name = "return", source = "return", digits = 2, description = "routed reward (the registered default)" },
+]
+headline = "service_level_pct"
+higher_is_better = true
+results = "receipts/mixedfleet-tight.json"
+command = "graith eval skills/waremax-auction-dispatch --id mixedfleet-tight"
+deterministic = true
+packages = { waremax-gym = "0.1.0", numpy = "2.5.5", gymnasium = "1.4.0" }
+reference = [
+  { label = "auction in waremax's v1 benchmark", value = "75.5 ± 3.7", source = "waremax CLAIMS.md A1, A3; baselines_v1.md" },
+  { label = "masked-random", value = "42.2 ± 3.7", source = "waremax CLAIMS.md A1, A3" },
+  { label = "causal rollout (beats auction by +9.3 ± 2.7)", value = "84.8 ± 2.4", source = "waremax CLAIMS.md A3" },
+  { label = "PPO, 50k steps, mean of 3 training seeds", value = "59.5 ± 3.9", source = "waremax CLAIMS.md A2" },
+]
+
+[[evaluation]]
+id = "mixedfleet-urgent"
+env_id = "Waremax/MixedFleetUrgent-v1"
+seeds = { first = 1000, last = 1029, split = "sealed", owner = "waremax benchmark seeds (benchmark.py)" }
+metrics = [
+  { name = "service_level_pct", source = "info.service_level", scale = 100, digits = 1, description = "on-time orders / (completed + overdue at end of shift), %" },
+  { name = "on_time_pct", source = "info.on_time_rate", scale = 100, digits = 1 },
+  { name = "p95_lateness_s", source = "info.p95_lateness_s", digits = 1 },
+  { name = "throughput_per_hour", source = "info.throughput_per_hour", digits = 1 },
+  { name = "decisions", source = "steps", digits = 0 },
+  { name = "return", source = "return", digits = 2, description = "routed reward (the registered default)" },
+]
+headline = "service_level_pct"
+higher_is_better = true
+results = "receipts/mixedfleet-urgent.json"
+command = "graith eval skills/waremax-auction-dispatch --id mixedfleet-urgent"
+deterministic = true
+packages = { waremax-gym = "0.1.0", numpy = "2.5.5", gymnasium = "1.4.0" }
+reference = [
+  { label = "auction in waremax's v1 benchmark", value = "91.3 ± 2.5", source = "waremax CLAIMS.md A1; baselines_v1.md" },
+  { label = "masked-random", value = "81.5 ± 2.7", source = "waremax CLAIMS.md A1" },
+  { label = "causal rollout", value = "95.5 ± 1.4", source = "waremax CLAIMS.md A1" },
+]
+
+[[evaluation]]
+id = "mixedfleet-tightpeak"
+env_id = "Waremax/MixedFleetTightPeak-v1"
+seeds = { first = 1000, last = 1029, split = "sealed", owner = "waremax benchmark seeds (benchmark.py)" }
+metrics = [
+  { name = "service_level_pct", source = "info.service_level", scale = 100, digits = 1, description = "on-time orders / (completed + overdue at end of shift), %" },
+  { name = "on_time_pct", source = "info.on_time_rate", scale = 100, digits = 1 },
+  { name = "p95_lateness_s", source = "info.p95_lateness_s", digits = 1 },
+  { name = "throughput_per_hour", source = "info.throughput_per_hour", digits = 1 },
+  { name = "decisions", source = "steps", digits = 0 },
+  { name = "return", source = "return", digits = 2, description = "routed reward (the registered default)" },
+]
+headline = "service_level_pct"
+higher_is_better = true
+results = "receipts/mixedfleet-tightpeak.json"
+command = "graith eval skills/waremax-auction-dispatch --id mixedfleet-tightpeak"
+deterministic = true
+packages = { waremax-gym = "0.1.0", numpy = "2.5.5", gymnasium = "1.4.0" }
+reference = [
+  { label = "auction in waremax's v1 benchmark", value = "49.7 ± 8.3", source = "waremax CLAIMS.md A1; baselines_v1.md" },
+  { label = "masked-random", value = "18.6 ± 5.0", source = "waremax CLAIMS.md A1" },
+  { label = "causal rollout over auction, paired (not significant)", value = "+4.0 ± 6.1", source = "waremax CLAIMS.md A5" },
+]
+
+[[evaluation]]
+id = "mixedfleet-tight30s"
+env_id = "Waremax/MixedFleetTight30s-v1"
+seeds = { first = 1000, last = 1029, split = "sealed", owner = "waremax benchmark seeds (benchmark.py)" }
+metrics = [
+  { name = "service_level_pct", source = "info.service_level", scale = 100, digits = 1, description = "on-time orders / (completed + overdue at end of shift), %" },
+  { name = "on_time_pct", source = "info.on_time_rate", scale = 100, digits = 1 },
+  { name = "p95_lateness_s", source = "info.p95_lateness_s", digits = 1 },
+  { name = "throughput_per_hour", source = "info.throughput_per_hour", digits = 1 },
+  { name = "decisions", source = "steps", digits = 0 },
+  { name = "return", source = "return", digits = 2, description = "routed reward (the registered default)" },
+]
+headline = "service_level_pct"
+higher_is_better = true
+results = "receipts/mixedfleet-tight30s.json"
+command = "graith eval skills/waremax-auction-dispatch --id mixedfleet-tight30s"
+deterministic = true
+packages = { waremax-gym = "0.1.0", numpy = "2.5.5", gymnasium = "1.4.0" }
+reference = [
+  { label = "auction in waremax's hard-band benchmark", value = "28.8 ± 2.2", source = "waremax CLAIMS.md A1, C8; baselines_v1_hard.md" },
+  { label = "masked-random", value = "10.5 ± 1.6", source = "waremax CLAIMS.md A1" },
+  { label = "causal rollout over auction, paired", value = "+7.9 ± 2.3", source = "waremax CLAIMS.md A7" },
+]
+
+[files]
+"CARD.md" = "d8fadaf0b12f97ca8cb35df5034f57b5a8c1f1b4c6ef137b5c811422edda75fe"
+"SKILL.md" = "3e0608bf1a83b4188b01f56358eceed79dc3670dd7c53f560fb31e2c86eb5018"
+"policy/dispatch.py" = "9a226d3d28298a77fb5c4b32040b77134cb92a4ee1bdafa71a6d90463c1df705"
+"receipts/mixedfleet-tight.json" = "10c47678d57dd81691ca52c4f9af81540de65e840a3b7ad0a81d84b7c4abbd5e"
+"receipts/mixedfleet-tight30s.json" = "df0624aefaaf8e084db23059ce09739c567c921fbe59f788685c215ce67485a6"
+"receipts/mixedfleet-tightpeak.json" = "60c1d2015af2989b32c97b31993a871d236f432fe4d483162978f6d61692fd43"
+"receipts/mixedfleet-urgent.json" = "94e8ac08f4077e9b868a96c71b9a81c17621f643727cca3717abc48d4c4f9229"

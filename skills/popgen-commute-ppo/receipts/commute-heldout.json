@@ -1,0 +1,275 @@
+{
+ "graith_receipt": "0.1",
+ "skill": "popgen-commute-ppo",
+ "skill_version": "0.1.0",
+ "evaluation": "commute-heldout",
+ "env_id": "Popgen/CommuteHeldout-v0",
+ "seeds": {
+  "first": 1000,
+  "last": 1029,
+  "split": "sealed",
+  "owner": "popgen_gym.seeds.BENCHMARK"
+ },
+ "shielded": false,
+ "origin": "graith-eval",
+ "metrics": {
+  "return": {
+   "mean": 9.991667,
+   "ci95": 31.149998,
+   "n": 30,
+   "min": -161.0,
+   "max": 81.25
+  },
+  "arrived": {
+   "mean": 0.866667,
+   "ci95": 0.129104,
+   "n": 30,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "final_tick": {
+   "mean": 52.6,
+   "ci95": 17.503756,
+   "n": 30,
+   "min": 18.0,
+   "max": 161.0
+  },
+  "crowding": {
+   "mean": 5.275,
+   "ci95": 2.631414,
+   "n": 30,
+   "min": 0.0,
+   "max": 33.75
+  }
+ },
+ "episodes": [
+  {
+   "seed": 1000,
+   "return": -53.0,
+   "arrived": 1.0,
+   "final_tick": 69.0,
+   "crowding": 0.0
+  },
+  {
+   "seed": 1001,
+   "return": 62.25,
+   "arrived": 1.0,
+   "final_tick": 30.0,
+   "crowding": 1.75
+  },
+  {
+   "seed": 1002,
+   "return": 79.75,
+   "arrived": 1.0,
+   "final_tick": 18.0,
+   "crowding": 2.25
+  },
+  {
+   "seed": 1003,
+   "return": 32.25,
+   "arrived": 1.0,
+   "final_tick": 32.0,
+   "crowding": 19.75
+  },
+  {
+   "seed": 1004,
+   "return": 8.25,
+   "arrived": 1.0,
+   "final_tick": 44.0,
+   "crowding": 7.75
+  },
+  {
+   "seed": 1005,
+   "return": 44.75,
+   "arrived": 1.0,
+   "final_tick": 35.0,
+   "crowding": 10.25
+  },
+  {
+   "seed": 1006,
+   "return": 74.75,
+   "arrived": 1.0,
+   "final_tick": 22.0,
+   "crowding": 3.25
+  },
+  {
+   "seed": 1007,
+   "return": -35.75,
+   "arrived": 1.0,
+   "final_tick": 50.0,
+   "crowding": 33.75
+  },
+  {
+   "seed": 1008,
+   "return": 76.0,
+   "arrived": 1.0,
+   "final_tick": 23.0,
+   "crowding": 1.0
+  },
+  {
+   "seed": 1009,
+   "return": 79.0,
+   "arrived": 1.0,
+   "final_tick": 18.0,
+   "crowding": 3.0
+  },
+  {
+   "seed": 1010,
+   "return": -85.0,
+   "arrived": 1.0,
+   "final_tick": 85.0,
+   "crowding": 0.0
+  },
+  {
+   "seed": 1011,
+   "return": 74.75,
+   "arrived": 1.0,
+   "final_tick": 22.0,
+   "crowding": 3.25
+  },
+  {
+   "seed": 1012,
+   "return": 67.75,
+   "arrived": 1.0,
+   "final_tick": 24.0,
+   "crowding": 8.25
+  },
+  {
+   "seed": 1013,
+   "return": -160.0,
+   "arrived": 0.0,
+   "final_tick": 160.0,
+   "crowding": 0.0
+  },
+  {
+   "seed": 1014,
+   "return": -161.0,
+   "arrived": 0.0,
+   "final_tick": 161.0,
+   "crowding": 0.0
+  },
+  {
+   "seed": 1015,
+   "return": 58.0,
+   "arrived": 1.0,
+   "final_tick": 30.0,
+   "crowding": 12.0
+  },
+  {
+   "seed": 1016,
+   "return": 74.0,
+   "arrived": 1.0,
+   "final_tick": 22.0,
+   "crowding": 4.0
+  },
+  {
+   "seed": 1017,
+   "return": 3.75,
+   "arrived": 1.0,
+   "final_tick": 47.0,
+   "crowding": 3.25
+  },
+  {
+   "seed": 1018,
+   "return": -96.75,
+   "arrived": 1.0,
+   "final_tick": 95.0,
+   "crowding": 1.75
+  },
+  {
+   "seed": 1019,
+   "return": 65.0,
+   "arrived": 1.0,
+   "final_tick": 27.0,
+   "crowding": 8.0
+  },
+  {
+   "seed": 1020,
+   "return": 68.25,
+   "arrived": 1.0,
+   "final_tick": 26.0,
+   "crowding": 1.75
+  },
+  {
+   "seed": 1021,
+   "return": 38.5,
+   "arrived": 1.0,
+   "final_tick": 36.0,
+   "crowding": 1.5
+  },
+  {
+   "seed": 1022,
+   "return": 81.25,
+   "arrived": 1.0,
+   "final_tick": 18.0,
+   "crowding": 0.75
+  },
+  {
+   "seed": 1023,
+   "return": 65.25,
+   "arrived": 1.0,
+   "final_tick": 28.0,
+   "crowding": 6.75
+  },
+  {
+   "seed": 1024,
+   "return": -160.0,
+   "arrived": 0.0,
+   "final_tick": 160.0,
+   "crowding": 0.0
+  },
+  {
+   "seed": 1025,
+   "return": -160.0,
+   "arrived": 0.0,
+   "final_tick": 160.0,
+   "crowding": 0.0
+  },
+  {
+   "seed": 1026,
+   "return": 70.0,
+   "arrived": 1.0,
+   "final_tick": 20.0,
+   "crowding": 10.0
+  },
+  {
+   "seed": 1027,
+   "return": -13.5,
+   "arrived": 1.0,
+   "final_tick": 55.0,
+   "crowding": 2.5
+  },
+  {
+   "seed": 1028,
+   "return": 51.25,
+   "arrived": 1.0,
+   "final_tick": 31.0,
+   "crowding": 3.75
+  },
+  {
+   "seed": 1029,
+   "return": 50.0,
+   "arrived": 1.0,
+   "final_tick": 30.0,
+   "crowding": 8.0
+  }
+ ],
+ "environment": {
+  "graith": "0.1.0",
+  "python": "3.12.14",
+  "platform": "Linux x86_64",
+  "cpu": "x86_64",
+  "packages": {
+   "gymnasium": "1.4.0",
+   "haud": "0.1.0",
+   "numpy": "2.5.5",
+   "popgen-gym": "0.1.0"
+  }
+ },
+ "command": "graith eval skills/popgen-commute-ppo --id commute-heldout",
+ "date": "2026-12-21",
+ "payload_sha256": {
+  "policy/commute_ppo_v0.json": "b133a4af4554927ecbfb123bd3a5cc7e71b2497ae7af63db1dd2d3c7814252ad",
+  "policy/commute_ppo_v0.npz": "2229f16c0de297fb110af5f96e518f862129b54f8bd82b752be7eed1addb252b"
+ }
+}

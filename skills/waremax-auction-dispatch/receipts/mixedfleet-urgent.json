@@ -1,0 +1,348 @@
+{
+ "graith_receipt": "0.1",
+ "skill": "waremax-auction-dispatch",
+ "skill_version": "0.1.0",
+ "evaluation": "mixedfleet-urgent",
+ "env_id": "Waremax/MixedFleetUrgent-v1",
+ "seeds": {
+  "first": 1000,
+  "last": 1029,
+  "split": "sealed",
+  "owner": "waremax benchmark seeds (benchmark.py)"
+ },
+ "shielded": false,
+ "origin": "graith-eval",
+ "metrics": {
+  "service_level_pct": {
+   "mean": 91.280344,
+   "ci95": 2.470453,
+   "n": 30,
+   "min": 62.222222,
+   "max": 98.765432
+  },
+  "on_time_pct": {
+   "mean": 95.208614,
+   "ci95": 1.384475,
+   "n": 30,
+   "min": 81.15942,
+   "max": 100.0
+  },
+  "p95_lateness_s": {
+   "mean": 36.942161,
+   "ci95": 10.61414,
+   "n": 30,
+   "min": 0.0,
+   "max": 123.111701
+  },
+  "throughput_per_hour": {
+   "mean": 482.166667,
+   "ci95": 22.515061,
+   "n": 30,
+   "min": 345.0,
+   "max": 580.0
+  },
+  "decisions": {
+   "mean": 1168.6,
+   "ci95": 272.041694,
+   "n": 30,
+   "min": 665.0,
+   "max": 4845.0
+  },
+  "return": {
+   "mean": 81.673177,
+   "ci95": 5.909727,
+   "n": 30,
+   "min": 9.835664,
+   "max": 101.66261
+  }
+ },
+ "episodes": [
+  {
+   "seed": 1000,
+   "service_level_pct": 90.740741,
+   "on_time_pct": 97.029703,
+   "p95_lateness_s": 23.09221,
+   "throughput_per_hour": 505.0,
+   "decisions": 1046.0,
+   "return": 88.368052
+  },
+  {
+   "seed": 1001,
+   "service_level_pct": 93.902439,
+   "on_time_pct": 96.25,
+   "p95_lateness_s": 44.808376,
+   "throughput_per_hour": 400.0,
+   "decisions": 897.0,
+   "return": 72.014029
+  },
+  {
+   "seed": 1002,
+   "service_level_pct": 98.765432,
+   "on_time_pct": 100.0,
+   "p95_lateness_s": 0.0,
+   "throughput_per_hour": 400.0,
+   "decisions": 879.0,
+   "return": 78.546512
+  },
+  {
+   "seed": 1003,
+   "service_level_pct": 85.840708,
+   "on_time_pct": 94.174757,
+   "p95_lateness_s": 55.285611,
+   "throughput_per_hour": 515.0,
+   "decisions": 1213.0,
+   "return": 81.68222
+  },
+  {
+   "seed": 1004,
+   "service_level_pct": 83.018868,
+   "on_time_pct": 90.721649,
+   "p95_lateness_s": 67.352705,
+   "throughput_per_hour": 485.0,
+   "decisions": 1304.0,
+   "return": 72.057566
+  },
+  {
+   "seed": 1005,
+   "service_level_pct": 89.423077,
+   "on_time_pct": 95.876289,
+   "p95_lateness_s": 37.662777,
+   "throughput_per_hour": 485.0,
+   "decisions": 1393.0,
+   "return": 81.202269
+  },
+  {
+   "seed": 1006,
+   "service_level_pct": 94.059406,
+   "on_time_pct": 95.0,
+   "p95_lateness_s": 32.858693,
+   "throughput_per_hour": 500.0,
+   "decisions": 1070.0,
+   "return": 87.011901
+  },
+  {
+   "seed": 1007,
+   "service_level_pct": 86.238532,
+   "on_time_pct": 94.0,
+   "p95_lateness_s": 47.353009,
+   "throughput_per_hour": 500.0,
+   "decisions": 1413.0,
+   "return": 77.21005
+  },
+  {
+   "seed": 1008,
+   "service_level_pct": 95.604396,
+   "on_time_pct": 98.863636,
+   "p95_lateness_s": 6.151712,
+   "throughput_per_hour": 440.0,
+   "decisions": 849.0,
+   "return": 84.656902
+  },
+  {
+   "seed": 1009,
+   "service_level_pct": 97.297297,
+   "on_time_pct": 98.181818,
+   "p95_lateness_s": 40.052683,
+   "throughput_per_hour": 550.0,
+   "decisions": 1122.0,
+   "return": 101.66261
+  },
+  {
+   "seed": 1010,
+   "service_level_pct": 92.307692,
+   "on_time_pct": 100.0,
+   "p95_lateness_s": 0.0,
+   "throughput_per_hour": 420.0,
+   "decisions": 762.0,
+   "return": 77.985202
+  },
+  {
+   "seed": 1011,
+   "service_level_pct": 93.814433,
+   "on_time_pct": 96.808511,
+   "p95_lateness_s": 56.705231,
+   "throughput_per_hour": 470.0,
+   "decisions": 1105.0,
+   "return": 83.925
+  },
+  {
+   "seed": 1012,
+   "service_level_pct": 95.604396,
+   "on_time_pct": 97.752809,
+   "p95_lateness_s": 16.0,
+   "throughput_per_hour": 445.0,
+   "decisions": 878.0,
+   "return": 83.941549
+  },
+  {
+   "seed": 1013,
+   "service_level_pct": 90.322581,
+   "on_time_pct": 97.674419,
+   "p95_lateness_s": 5.825169,
+   "throughput_per_hour": 430.0,
+   "decisions": 770.0,
+   "return": 76.785891
+  },
+  {
+   "seed": 1014,
+   "service_level_pct": 96.341463,
+   "on_time_pct": 100.0,
+   "p95_lateness_s": 0.0,
+   "throughput_per_hour": 395.0,
+   "decisions": 665.0,
+   "return": 77.205501
+  },
+  {
+   "seed": 1015,
+   "service_level_pct": 92.105263,
+   "on_time_pct": 92.105263,
+   "p95_lateness_s": 34.748729,
+   "throughput_per_hour": 570.0,
+   "decisions": 1150.0,
+   "return": 92.219562
+  },
+  {
+   "seed": 1016,
+   "service_level_pct": 90.384615,
+   "on_time_pct": 92.156863,
+   "p95_lateness_s": 54.082704,
+   "throughput_per_hour": 510.0,
+   "decisions": 944.0,
+   "return": 83.232083
+  },
+  {
+   "seed": 1017,
+   "service_level_pct": 92.241379,
+   "on_time_pct": 97.272727,
+   "p95_lateness_s": 19.359913,
+   "throughput_per_hour": 550.0,
+   "decisions": 1117.0,
+   "return": 96.206967
+  },
+  {
+   "seed": 1018,
+   "service_level_pct": 96.116505,
+   "on_time_pct": 97.058824,
+   "p95_lateness_s": 7.155244,
+   "throughput_per_hour": 510.0,
+   "decisions": 850.0,
+   "return": 94.85945
+  },
+  {
+   "seed": 1019,
+   "service_level_pct": 88.990826,
+   "on_time_pct": 92.380952,
+   "p95_lateness_s": 38.362721,
+   "throughput_per_hour": 525.0,
+   "decisions": 1203.0,
+   "return": 84.024989
+  },
+  {
+   "seed": 1020,
+   "service_level_pct": 90.721649,
+   "on_time_pct": 91.666667,
+   "p95_lateness_s": 123.111701,
+   "throughput_per_hour": 480.0,
+   "decisions": 1049.0,
+   "return": 75.519432
+  },
+  {
+   "seed": 1021,
+   "service_level_pct": 62.222222,
+   "on_time_pct": 81.15942,
+   "p95_lateness_s": 56.28121,
+   "throughput_per_hour": 345.0,
+   "decisions": 4845.0,
+   "return": 9.835664
+  },
+  {
+   "seed": 1022,
+   "service_level_pct": 91.071429,
+   "on_time_pct": 95.327103,
+   "p95_lateness_s": 60.53654,
+   "throughput_per_hour": 535.0,
+   "decisions": 953.0,
+   "return": 92.494235
+  },
+  {
+   "seed": 1023,
+   "service_level_pct": 92.105263,
+   "on_time_pct": 95.454545,
+   "p95_lateness_s": 45.823685,
+   "throughput_per_hour": 550.0,
+   "decisions": 1004.0,
+   "return": 95.512634
+  },
+  {
+   "seed": 1024,
+   "service_level_pct": 88.181818,
+   "on_time_pct": 93.269231,
+   "p95_lateness_s": 42.189858,
+   "throughput_per_hour": 520.0,
+   "decisions": 1181.0,
+   "return": 83.606185
+  },
+  {
+   "seed": 1025,
+   "service_level_pct": 96.153846,
+   "on_time_pct": 97.087379,
+   "p95_lateness_s": 7.821598,
+   "throughput_per_hour": 515.0,
+   "decisions": 1068.0,
+   "return": 94.534117
+  },
+  {
+   "seed": 1026,
+   "service_level_pct": 89.915966,
+   "on_time_pct": 92.241379,
+   "p95_lateness_s": 96.740071,
+   "throughput_per_hour": 580.0,
+   "decisions": 1691.0,
+   "return": 90.115186
+  },
+  {
+   "seed": 1027,
+   "service_level_pct": 92.23301,
+   "on_time_pct": 94.059406,
+   "p95_lateness_s": 45.92903,
+   "throughput_per_hour": 505.0,
+   "decisions": 869.0,
+   "return": 83.521758
+  },
+  {
+   "seed": 1028,
+   "service_level_pct": 95.945946,
+   "on_time_pct": 95.945946,
+   "p95_lateness_s": 21.133672,
+   "throughput_per_hour": 370.0,
+   "decisions": 800.0,
+   "return": 66.244664
+  },
+  {
+   "seed": 1029,
+   "service_level_pct": 96.73913,
+   "on_time_pct": 96.73913,
+   "p95_lateness_s": 21.839974,
+   "throughput_per_hour": 460.0,
+   "decisions": 968.0,
+   "return": 84.013129
+  }
+ ],
+ "environment": {
+  "graith": "0.1.0",
+  "python": "3.12.14",
+  "platform": "Linux x86_64",
+  "cpu": "x86_64",
+  "packages": {
+   "gymnasium": "1.4.0",
+   "haud": "0.1.0",
+   "numpy": "2.5.5",
+   "waremax-gym": "0.1.0"
+  }
+ },
+ "command": "graith eval skills/waremax-auction-dispatch --id mixedfleet-urgent",
+ "date": "2026-12-21",
+ "payload_sha256": {
+  "policy/dispatch.py": "9a226d3d28298a77fb5c4b32040b77134cb92a4ee1bdafa71a6d90463c1df705"
+ }
+}

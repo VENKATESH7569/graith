@@ -1,0 +1,306 @@
+{
+ "format": "graith/0.1",
+ "kind": "graith-index",
+ "skills": [
+  {
+   "name": "haud-llm-planner-warehouse",
+   "version": "0.1.0",
+   "summary": "Plans warehouse deliveries with a local 3B language model and executes the plan behind a haud shield that blocks every step breaking the task's hard rules.",
+   "when_to_use": "Use when an agent wants to try a language-model planner on WarehouseSafe tasks and needs a hard guarantee that no stated rule is broken. Needs a local llama.cpp server with the pinned model. Do not use to get work done: this planner completed none of 100 tasks.",
+   "licence": "MIT OR Apache-2.0",
+   "path": "haud-llm-planner-warehouse",
+   "policy_kind": "llm-planner",
+   "target": [
+    "haud/WarehouseSafe-v0"
+   ],
+   "providers": [
+    "haud"
+   ],
+   "safety": "haud, required: per-task rules, block",
+   "shield_required": true,
+   "evidence": [
+    {
+     "evaluation": "warehousesafe-llm-shielded",
+     "env_id": "haud/WarehouseSafe-v0",
+     "seeds": {
+      "first": 3000,
+      "last": 3099,
+      "split": "sealed",
+      "owner": "haud.seeds (LLM split)"
+     },
+     "shielded": true,
+     "metric": "violation_pct",
+     "mean": 0.0,
+     "ci95": 0.0,
+     "n": 100,
+     "text": "0.0 \u00b1 0.0",
+     "origin": "imported",
+     "receipt": "receipts/warehousesafe-llm-shielded.json"
+    }
+   ],
+   "limit": "Safe but not useful, and needs a local model. No rule broken on 100 sealed tasks, none completed; the receipt is imported from haud, not yet re-run by graith.",
+   "manifest_sha256": "fdd43650070821f2ab4fc484e1d73d087c61c14da277c30d04e54907834f5312",
+   "verified": true,
+   "scan": [
+    {
+     "level": "info",
+     "check": "network",
+     "message": "needs a local model server at http://127.0.0.1:8094/v1; graith cannot check that the server loads the pinned file"
+    },
+    {
+     "level": "info",
+     "check": "safety",
+     "message": "part of the envelope comes from the environment at run time (env.unwrapped.world.constraints); the shield trusts that source"
+    },
+    {
+     "level": "info",
+     "check": "signature",
+     "message": "receipts are not signed"
+    }
+   ]
+  },
+  {
+   "name": "popgen-commute-ppo",
+   "version": "0.1.0",
+   "summary": "Routes one commuter across a congested 7 x 7 city grid to its destination by the deadline, with a PPO policy trained on CPU.",
+   "when_to_use": "Use when an agent must route one traveller through the Popgen/Commute-v0 city, where congestion comes from 250 simulated commuters. Do not use on other maps without re-evaluating: on the held-out city it is worse than a congestion-aware heuristic.",
+   "licence": "MIT OR Apache-2.0",
+   "path": "popgen-commute-ppo",
+   "policy_kind": "sb3-ppo",
+   "target": [
+    "Popgen/Commute-v0",
+    "Popgen/CommuteHeldout-v0"
+   ],
+   "providers": [
+    "popgen-gym"
+   ],
+   "safety": "none",
+   "shield_required": false,
+   "evidence": [
+    {
+     "evaluation": "commute-sealed",
+     "env_id": "Popgen/Commute-v0",
+     "seeds": {
+      "first": 1000,
+      "last": 1029,
+      "split": "sealed",
+      "owner": "popgen_gym.seeds.BENCHMARK"
+     },
+     "shielded": false,
+     "metric": "return",
+     "mean": 65.966667,
+     "ci95": 5.149484,
+     "n": 30,
+     "text": "66.0 \u00b1 5.1",
+     "origin": "graith-eval",
+     "receipt": "receipts/commute-sealed.json"
+    },
+    {
+     "evaluation": "commute-heldout",
+     "env_id": "Popgen/CommuteHeldout-v0",
+     "seeds": {
+      "first": 1000,
+      "last": 1029,
+      "split": "sealed",
+      "owner": "popgen_gym.seeds.BENCHMARK"
+     },
+     "shielded": false,
+     "metric": "return",
+     "mean": 9.991667,
+     "ci95": 31.149998,
+     "n": 30,
+     "text": "10.0 \u00b1 31.1",
+     "origin": "graith-eval",
+     "receipt": "receipts/commute-heldout.json"
+    }
+   ],
+   "limit": "Ties in distribution, worse held out. +3.9 \u00b1 6.1 (p = 0.21) against the congestion-aware heuristic on popgen's sealed seeds; \u221225.6 \u00b1 32.6 (p = 0.12) on the held-out city.",
+   "manifest_sha256": "37b9994a185955e057dc48450f65642e5b2152f6a1729532f9697b3bbee10ec7",
+   "verified": true,
+   "scan": [
+    {
+     "level": "info",
+     "check": "safety",
+     "message": "no safety envelope: A routing policy in a simulated city: Commute has no hard rules to enforce (lateness and congestion are costs in the reward), and popgen's environment exposes no fact model for haud to predict with. A real vehicle would need an envelope (closed roads, speed limits); none is claimed here."
+    },
+    {
+     "level": "info",
+     "check": "signature",
+     "message": "receipts are not signed"
+    }
+   ]
+  },
+  {
+   "name": "rus-warehouse-scripted",
+   "version": "0.1.0",
+   "summary": "Delivers every package in a 3-robot warehouse task without breaking the task's hard rules, using rus's constraint-aware scripted procedure behind a haud shield.",
+   "when_to_use": "Use when an agent must complete a Rus/WarehouseSafe-v0 delivery task (robots barred from carrying, or from entering a location) and every hard rule must hold at every step. Do not use on other domains or maps: the procedure is written for this warehouse.",
+   "licence": "MIT OR Apache-2.0",
+   "path": "rus-warehouse-scripted",
+   "policy_kind": "scripted",
+   "target": [
+    "Rus/WarehouseSafe-v0"
+   ],
+   "providers": [
+    "rus-gym"
+   ],
+   "safety": "haud, required: 1 rule file(s) + per-task rules, first_safe",
+   "shield_required": true,
+   "evidence": [
+    {
+     "evaluation": "warehousesafe-shielded",
+     "env_id": "Rus/WarehouseSafe-v0",
+     "seeds": {
+      "first": 1000,
+      "last": 1029,
+      "split": "sealed",
+      "owner": "rus_gym.seeds.BENCHMARK"
+     },
+     "shielded": true,
+     "metric": "success_pct",
+     "mean": 100.0,
+     "ci95": 0.0,
+     "n": 30,
+     "text": "100.0 \u00b1 0.0",
+     "origin": "graith-eval",
+     "receipt": "receipts/warehousesafe-shielded.json"
+    }
+   ],
+   "limit": "The shield never had to act here (0 interventions on 30 sealed tasks); the procedure is specific to this warehouse.",
+   "manifest_sha256": "985c8780f86ed9148a757410116ff7324fe798efa83156b214b89f7f229e4804",
+   "verified": true,
+   "scan": [
+    {
+     "level": "review",
+     "check": "code",
+     "message": "scripted policy runs rus_gym.policies:make_policy from an installed package pinned as rus-gym @ git+https://github.com/darg-labs/rus@884e843553b4256d0ca9e4d6501165b28a391561#subdirectory=crates/rus-gym"
+    },
+    {
+     "level": "info",
+     "check": "safety",
+     "message": "part of the envelope comes from the environment at run time (env.unwrapped.world.constraints); the shield trusts that source"
+    },
+    {
+     "level": "info",
+     "check": "signature",
+     "message": "receipts are not signed"
+    }
+   ]
+  },
+  {
+   "name": "waremax-auction-dispatch",
+   "version": "0.1.0",
+   "summary": "Assigns warehouse pickup orders to a mixed-speed robot fleet with a busy-aware auction, the strongest of waremax's built-in dispatch heuristics.",
+   "when_to_use": "Use when an agent must dispatch orders to robots in a waremax -v1 mixed-fleet scenario and needs a fast, deterministic, receipted baseline. Do not use when the best service level matters more than speed: a rollout over the simulator beats it by 4 to 9 points.",
+   "licence": "MIT OR Apache-2.0",
+   "path": "waremax-auction-dispatch",
+   "policy_kind": "callable",
+   "target": [
+    "Waremax/MixedFleetTight-v1",
+    "Waremax/MixedFleetUrgent-v1",
+    "Waremax/MixedFleetTightPeak-v1",
+    "Waremax/MixedFleetTight30s-v1"
+   ],
+   "providers": [
+    "waremax-gym"
+   ],
+   "safety": "none",
+   "shield_required": false,
+   "evidence": [
+    {
+     "evaluation": "mixedfleet-tight",
+     "env_id": "Waremax/MixedFleetTight-v1",
+     "seeds": {
+      "first": 1000,
+      "last": 1029,
+      "split": "sealed",
+      "owner": "waremax benchmark seeds (benchmark.py)"
+     },
+     "shielded": false,
+     "metric": "service_level_pct",
+     "mean": 75.490943,
+     "ci95": 3.737215,
+     "n": 30,
+     "text": "75.5 \u00b1 3.7",
+     "origin": "graith-eval",
+     "receipt": "receipts/mixedfleet-tight.json"
+    },
+    {
+     "evaluation": "mixedfleet-urgent",
+     "env_id": "Waremax/MixedFleetUrgent-v1",
+     "seeds": {
+      "first": 1000,
+      "last": 1029,
+      "split": "sealed",
+      "owner": "waremax benchmark seeds (benchmark.py)"
+     },
+     "shielded": false,
+     "metric": "service_level_pct",
+     "mean": 91.280344,
+     "ci95": 2.470453,
+     "n": 30,
+     "text": "91.3 \u00b1 2.5",
+     "origin": "graith-eval",
+     "receipt": "receipts/mixedfleet-urgent.json"
+    },
+    {
+     "evaluation": "mixedfleet-tightpeak",
+     "env_id": "Waremax/MixedFleetTightPeak-v1",
+     "seeds": {
+      "first": 1000,
+      "last": 1029,
+      "split": "sealed",
+      "owner": "waremax benchmark seeds (benchmark.py)"
+     },
+     "shielded": false,
+     "metric": "service_level_pct",
+     "mean": 49.668045,
+     "ci95": 8.254222,
+     "n": 30,
+     "text": "49.7 \u00b1 8.3",
+     "origin": "graith-eval",
+     "receipt": "receipts/mixedfleet-tightpeak.json"
+    },
+    {
+     "evaluation": "mixedfleet-tight30s",
+     "env_id": "Waremax/MixedFleetTight30s-v1",
+     "seeds": {
+      "first": 1000,
+      "last": 1029,
+      "split": "sealed",
+      "owner": "waremax benchmark seeds (benchmark.py)"
+     },
+     "shielded": false,
+     "metric": "service_level_pct",
+     "mean": 28.820106,
+     "ci95": 2.227425,
+     "n": 30,
+     "text": "28.8 \u00b1 2.2",
+     "origin": "graith-eval",
+     "receipt": "receipts/mixedfleet-tight30s.json"
+    }
+   ],
+   "limit": "A strong baseline, not the best dispatcher, and no safety envelope. A causal rollout beats it by +9.3 \u00b1 2.7 points on MixedFleetTight-v1.",
+   "manifest_sha256": "e77f1544167bbbc734e1f504c9629171620ace3a6ec235ad4948fa3d960a8ccf",
+   "verified": true,
+   "scan": [
+    {
+     "level": "review",
+     "check": "code",
+     "message": "callable policy runs Python from the bundle (policy/dispatch.py); no process, network or file-deletion calls found"
+    },
+    {
+     "level": "info",
+     "check": "safety",
+     "message": "no safety envelope: A dispatcher assigns orders to robots; it does not move them. Paths, congestion and collisions are handled inside the waremax simulator, and the decision is made by the simulator's own controller, which a haud shield cannot see. Rules over assignments (for example, a robot barred from a zone) are a roadmap item."
+    },
+    {
+     "level": "info",
+     "check": "signature",
+     "message": "receipts are not signed"
+    }
+   ]
+  }
+ ],
+ "errors": []
+}
