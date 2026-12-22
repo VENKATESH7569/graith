@@ -12,6 +12,14 @@ and the other Darg Labs projects are on the
 - Package rus's optimal planner on WarehouseSafe and the hard band ([#9](https://github.com/darg-labs/graith/issues/9)).
 - Write a tutorial for packaging a first skill ([#13](https://github.com/darg-labs/graith/issues/13)).
 - Fingerprint more Gymnasium space types ([#15](https://github.com/darg-labs/graith/issues/15)).
+- Add help text to every argument of every subcommand ([#17](https://github.com/darg-labs/graith/issues/17)).
+- Print `graith eval` results as JSON for CI and agents ([#19](https://github.com/darg-labs/graith/issues/19)).
+- Unit-test the npz-mlp policy loader, its activations and its action masks ([#20](https://github.com/darg-labs/graith/issues/20)).
+- Test the `info_sum`, `info_max` and ratio metric sources, and `graith deps` ([#21](https://github.com/darg-labs/graith/issues/21)).
+- Record the real CPU model and NumPy's BLAS in every new receipt ([#22](https://github.com/darg-labs/graith/issues/22)).
+- Refuse `eval --write --limit` before any episode runs ([#23](https://github.com/darg-labs/graith/issues/23)).
+- Add a CartPole example bundle with an npz-mlp payload that needs no Rust toolchain ([#24](https://github.com/darg-labs/graith/issues/24)).
+- Write a tutorial on using bundles as Agent Skills from Claude Code and Codex ([#25](https://github.com/darg-labs/graith/issues/25)).
 
 ## Next
 
@@ -21,6 +29,14 @@ and the other Darg Labs projects are on the
 - Build and smoke-test a wheel in CI, without publishing ([#12](https://github.com/darg-labs/graith/issues/12)).
 - Extend `graith scan` to the provider packages a bundle imports ([#14](https://github.com/darg-labs/graith/issues/14)).
 - Document and template a separate check-before-merge registry repository ([#16](https://github.com/darg-labs/graith/issues/16)).
+- Generate shell completions for bash, zsh and fish ([#18](https://github.com/darg-labs/graith/issues/18)).
+- Document the JSON outputs of verify, scan, run and `index.json` ([#26](https://github.com/darg-labs/graith/issues/26)).
+- Let policies return continuous (Box) actions ([#27](https://github.com/darg-labs/graith/issues/27)).
+- Express Gaussian actors for continuous control in npz-mlp ([#28](https://github.com/darg-labs/graith/issues/28)).
+- Record the datasets a policy was trained on, with revisions and licences ([#30](https://github.com/darg-labs/graith/issues/30)).
+- Measure whether the catalogue receipts reproduce across OSes and CPU architectures ([#33](https://github.com/darg-labs/graith/issues/33)).
+- Measure the shield's cost per decision ([#35](https://github.com/darg-labs/graith/issues/35)).
+- Measure what `graith scan` catches, on a planted-bundle corpus with a sealed half ([#36](https://github.com/darg-labs/graith/issues/36)).
 
 ## Later
 
@@ -28,3 +44,7 @@ and the other Darg Labs projects are on the
 - Mirror catalogue bundles to the Hugging Face Hub ([#5](https://github.com/darg-labs/graith/issues/5)).
 - Package waremax's causal rollout dispatcher ([#8](https://github.com/darg-labs/graith/issues/8)).
 - Research a haud envelope for dispatch decisions ([#10](https://github.com/darg-labs/graith/issues/10)).
+- Package a published MuJoCo locomotion policy, with tolerances set across machines ([#29](https://github.com/darg-labs/graith/issues/29)).
+- Evaluate on vectorised and GPU simulators, starting with Gymnasium vector environments ([#31](https://github.com/darg-labs/graith/issues/31)).
+- Package a second LeRobot policy: ACT on a gym-aloha task ([#32](https://github.com/darg-labs/graith/issues/32)).
+- Research an equivalence test to replace the absolute tolerance for stochastic evaluations ([#34](https://github.com/darg-labs/graith/issues/34)).
