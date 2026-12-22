@@ -33,7 +33,7 @@ CSVs' 6 decimals).
 
 | # | Claim | Evidence |
 |---|---|---|
-| R1 | `graith eval` re-ran all 7 graith-produced receipts on GitHub's `ubuntu-latest` CPU runner and every one printed `=> REPRODUCED`, episode by episode | [Skills eval run 50927303191](https://github.com/darg-labs/graith/actions/runs/50927303191) at `0f98fa1`; workflow [`skills-eval.yml`](.github/workflows/skills-eval.yml) |
+| R1 | `graith eval` re-ran all 7 graith-produced receipts on GitHub's `ubuntu-latest` CPU runner and every one printed `=> REPRODUCED`, episode by episode | [Skills eval run 50927303191](https://github.com/darg-labs/graith/actions/runs/50927303191) at `0f98fa1`, and again with the rus and popgen pins moved to their identity-rewritten commits (identical trees) in [run 50935398907](https://github.com/darg-labs/graith/actions/runs/50935398907) at `26233a1`; workflow [`skills-eval.yml`](.github/workflows/skills-eval.yml) |
 | R2 | The same 7 receipts match the provider repositories' committed rows exactly | `tools/crosscheck_sources.py`, above |
 | R3 | The LLM-planner receipt has **not** been re-run by graith (it needs a local model server); the skills-eval workflow skips it | [#1](https://github.com/darg-labs/graith/issues/1) |
 
@@ -135,5 +135,5 @@ shielded minus unshielded, paired, +0.8 points (95% CI ±1.1).
 
 | # | Claim | Evidence |
 |---|---|---|
-| T1 | `ruff` and `pytest` pass on Python 3.10, 3.11 and 3.12, and `graith verify --all skills` passes with an up-to-date index | [CI run 50927303092](https://github.com/darg-labs/graith/actions/runs/50927303092) at `0f98fa1` |
+| T1 | `ruff` and `pytest` pass on Python 3.10, 3.11 and 3.12, and `graith verify --all skills` passes with an up-to-date index | [CI run 50927303092](https://github.com/darg-labs/graith/actions/runs/50927303092) at `0f98fa1`, [CI run 50935399109](https://github.com/darg-labs/graith/actions/runs/50935399109) at `26233a1` |
 | T2 | Locally: 67 tests pass on Python 3.12 with haud installed; on 3.10 without haud, 60 pass and 2 that need haud are skipped | `pytest` |
