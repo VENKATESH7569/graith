@@ -8,8 +8,6 @@ Every number quoted here is listed in [`CLAIMS.md`](CLAIMS.md) with its receipt.
 
 ## [Unreleased]
 
-Nothing yet.
-
 ## [0.1.0] - 2026-12-22
 
 The initial public release: the `graith/0.1` bundle format, the `graith` CLI
@@ -62,13 +60,21 @@ Darg Labs work.
   (`tools/crosscheck_sources.py`).
 - README, banner, social preview card, `CLAIMS.md`, `ROADMAP.md`,
   `CITATION.cff`, contributing, security and code-of-conduct files, and
-  roadmap issues #1 to #16.
+  roadmap issues #1 to #36, with a Where to start section in
+  `CONTRIBUTING.md` for new contributors.
 
 ### Changed
 
 - Repinned the rus and popgen providers to their rewritten commits (identical
   trees); Skills eval reproduced every receipt again
   ([run 50935398907](https://github.com/darg-labs/graith/actions/runs/50935398907)).
+
+### Security
+
+- OpenSSF Scorecard workflow, publishing results to scorecard.dev and
+  uploading SARIF to code scanning.
+- Every third-party GitHub Action is pinned to a full commit SHA.
+- Dependabot opens update PRs for GitHub Actions and pip dependencies.
 
 ### Known limitations
 
