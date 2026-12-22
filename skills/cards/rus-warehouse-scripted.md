@@ -9,7 +9,7 @@
 | Safety envelope | haud shield **required** |
 | Licence | MIT OR Apache-2.0 |
 | Authors | Darg Labs contributors |
-| Manifest sha256 | `985c8780f86ed914…` |
+| Manifest sha256 | `21c3d5f7d1b2c59a…` |
 
 ## What it does
 
@@ -73,7 +73,7 @@ Source claims this reproduces or compares with:
 
 What `graith scan` reports about this bundle:
 
-- **review** (code): scripted policy runs rus_gym.policies:make_policy from an installed package pinned as rus-gym @ git+https://github.com/darg-labs/rus@884e843553b4256d0ca9e4d6501165b28a391561#subdirectory=crates/rus-gym
+- **review** (code): scripted policy runs rus_gym.policies:make_policy from an installed package pinned as rus-gym @ git+https://github.com/darg-labs/rus@e96ab67b102a25e21e531c640d967a4d73d4ed09#subdirectory=crates/rus-gym
 
 ## Safety envelope
 
@@ -92,7 +92,7 @@ Each task states two hard rules in English (for example 'robot r1 must never ent
 ## Provenance
 
 Environment and procedure from [rus](https://github.com/darg-labs/rus) at
-`884e843` (`rus_gym.policies.ScriptedPolicy`); shield from
+`e96ab67` (`rus_gym.policies.ScriptedPolicy`); shield from
 [haud](https://github.com/darg-labs/haud) at `9851fc5`. With the shield in
 place `graith eval` reproduced rus's committed unshielded `scripted` rows
 (success, violation, return and steps) episode by episode on all 30 sealed
@@ -103,7 +103,7 @@ CLAIMS.md.
 
 ```bash
 pip install 'graith[run]'
-pip install 'rus-gym @ git+https://github.com/darg-labs/rus@884e843553b4256d0ca9e4d6501165b28a391561#subdirectory=crates/rus-gym'
+pip install 'rus-gym @ git+https://github.com/darg-labs/rus@e96ab67b102a25e21e531c640d967a4d73d4ed09#subdirectory=crates/rus-gym'
 pip install 'haud @ git+https://github.com/darg-labs/haud@9851fc5b609c2a079c7bf40cf8c61512c84ada22#subdirectory=python'
 graith verify skills/rus-warehouse-scripted
 graith eval skills/rus-warehouse-scripted
@@ -113,7 +113,7 @@ graith eval skills/rus-warehouse-scripted
 
 | file | sha256 |
 |---|---|
-| `CARD.md` | `bc2fc2297a151e5927766f39c3517b0022557f2c9131fc1819d25fc17498e0e6` |
+| `CARD.md` | `342dc3ad896f44520f225e770826556fa6d7ee9f214a73644baa7f35f138a3ca` |
 | `SKILL.md` | `ca8291861f86d39fe7f2bad3cde1738a7cdbc1814b9668b9e056f955b0b64032` |
 | `receipts/warehousesafe-shielded.json` | `f26b54804be10ebb96f20987dfcaad0229e87d657bc8947ba3de9b62a57f4e85` |
 | `safety/site.lp` | `844dc5108006f4a5fe386d790e4950585ae5f40afd15d0a40caccc6fa4e3cc61` |

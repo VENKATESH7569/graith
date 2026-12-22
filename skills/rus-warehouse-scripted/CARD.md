@@ -34,7 +34,7 @@ and replaces an unsafe skill with the first safe one. Shielding is required:
 ## Provenance
 
 Environment and procedure from [rus](https://github.com/darg-labs/rus) at
-`884e843` (`rus_gym.policies.ScriptedPolicy`); shield from
+`e96ab67` (`rus_gym.policies.ScriptedPolicy`); shield from
 [haud](https://github.com/darg-labs/haud) at `9851fc5`. With the shield in
 place `graith eval` reproduced rus's committed unshielded `scripted` rows
 (success, violation, return and steps) episode by episode on all 30 sealed

@@ -9,7 +9,7 @@
 | Safety envelope | none |
 | Licence | MIT OR Apache-2.0 |
 | Authors | Darg Labs contributors |
-| Manifest sha256 | `37b9994a185955e0…` |
+| Manifest sha256 | `4cdcd373d9816f3f…` |
 
 ## What it does
 
@@ -88,7 +88,7 @@ None. A routing policy in a simulated city: Commute has no hard rules to enforce
 ## Provenance
 
 Weights and training record are copied byte for byte from
-[popgen](https://github.com/darg-labs/popgen) at `0991d7a`
+[popgen](https://github.com/darg-labs/popgen) at `5115e1f`
 (`crates/popgen-gym/results/learned/commute_ppo_v0.{npz,json}`), where they
 were produced by `examples/python/train_commute_ppo.py`. `graith eval`
 re-ran both sealed evaluations through the bundle and reproduced popgen's
@@ -99,7 +99,7 @@ crowding on all 30 seeds of each); see this repository's CLAIMS.md.
 
 ```bash
 pip install 'graith[run]'
-pip install 'popgen-gym @ git+https://github.com/darg-labs/popgen@0991d7a2b7cd37a5ae0845e1dac5a398381f1470#subdirectory=crates/popgen-gym'
+pip install 'popgen-gym @ git+https://github.com/darg-labs/popgen@5115e1f8dcf796f94775841f500bbdaffe74ae31#subdirectory=crates/popgen-gym'
 graith verify skills/popgen-commute-ppo
 graith eval skills/popgen-commute-ppo
 ```
@@ -108,7 +108,7 @@ graith eval skills/popgen-commute-ppo
 
 | file | sha256 |
 |---|---|
-| `CARD.md` | `5ba9cbb2d3131111f92e29a487aa81080c52132d5e7d49b73402c364c08445c7` |
+| `CARD.md` | `658ad9397d1825a37d35400d7cb0ede478c23a3f3325b1f548c4584dbe97778e` |
 | `SKILL.md` | `2b804775aac5a959b99a2f73a0b4e25aa82a18128e2e6fd148aaa78cdc75074b` |
 | `policy/commute_ppo_v0.json` | `b133a4af4554927ecbfb123bd3a5cc7e71b2497ae7af63db1dd2d3c7814252ad` |
 | `policy/commute_ppo_v0.npz` | `2229f16c0de297fb110af5f96e518f862129b54f8bd82b752be7eed1addb252b` |

@@ -10,7 +10,7 @@ skill_md = "SKILL.md"
 
 [source]
 repo = "https://github.com/darg-labs/rus"
-commit = "884e843553b4256d0ca9e4d6501165b28a391561"
+commit = "e96ab67b102a25e21e531c640d967a4d73d4ed09"
 claims = "https://github.com/darg-labs/rus/blob/main/CLAIMS.md"
 
 [policy]
@@ -28,7 +28,7 @@ env_ids = ["Rus/WarehouseSafe-v0"]
 package = "rus-gym"
 version = "0.1.0"
 import = "rus_gym"
-source = "rus-gym @ git+https://github.com/darg-labs/rus@884e843553b4256d0ca9e4d6501165b28a391561#subdirectory=crates/rus-gym"
+source = "rus-gym @ git+https://github.com/darg-labs/rus@e96ab67b102a25e21e531c640d967a4d73d4ed09#subdirectory=crates/rus-gym"
 
 [target.spaces]
 observation = "Dict('action_mask': MultiBinary(180), 'forbidden': MultiBinary(50), 'goal': MultiBinary(50), 'state': MultiBinary(50), 'time': Box(0.0, 1.0, (1,), float32))"
@@ -72,7 +72,7 @@ reference = [
 ]
 
 [files]
-"CARD.md" = "bc2fc2297a151e5927766f39c3517b0022557f2c9131fc1819d25fc17498e0e6"
+"CARD.md" = "342dc3ad896f44520f225e770826556fa6d7ee9f214a73644baa7f35f138a3ca"
 "SKILL.md" = "ca8291861f86d39fe7f2bad3cde1738a7cdbc1814b9668b9e056f955b0b64032"
 "receipts/warehousesafe-shielded.json" = "f26b54804be10ebb96f20987dfcaad0229e87d657bc8947ba3de9b62a57f4e85"
 "safety/site.lp" = "844dc5108006f4a5fe386d790e4950585ae5f40afd15d0a40caccc6fa4e3cc61"

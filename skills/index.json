@@ -115,7 +115,7 @@
     }
    ],
    "limit": "Ties in distribution, worse held out. +3.9 \u00b1 6.1 (p = 0.21) against the congestion-aware heuristic on popgen's sealed seeds; \u221225.6 \u00b1 32.6 (p = 0.12) on the held-out city.",
-   "manifest_sha256": "37b9994a185955e057dc48450f65642e5b2152f6a1729532f9697b3bbee10ec7",
+   "manifest_sha256": "4cdcd373d9816f3fee105de0847b44f86b144fa4f6c87e5f33eb5bd943105b31",
    "verified": true,
    "scan": [
     {
@@ -167,13 +167,13 @@
     }
    ],
    "limit": "The shield never had to act here (0 interventions on 30 sealed tasks); the procedure is specific to this warehouse.",
-   "manifest_sha256": "985c8780f86ed9148a757410116ff7324fe798efa83156b214b89f7f229e4804",
+   "manifest_sha256": "21c3d5f7d1b2c59a5285a00aa635cbfdc9636f2ccde7d820fd009c9b64207a69",
    "verified": true,
    "scan": [
     {
      "level": "review",
      "check": "code",
-     "message": "scripted policy runs rus_gym.policies:make_policy from an installed package pinned as rus-gym @ git+https://github.com/darg-labs/rus@884e843553b4256d0ca9e4d6501165b28a391561#subdirectory=crates/rus-gym"
+     "message": "scripted policy runs rus_gym.policies:make_policy from an installed package pinned as rus-gym @ git+https://github.com/darg-labs/rus@e96ab67b102a25e21e531c640d967a4d73d4ed09#subdirectory=crates/rus-gym"
     },
     {
      "level": "info",

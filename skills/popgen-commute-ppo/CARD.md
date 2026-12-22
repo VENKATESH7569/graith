@@ -31,7 +31,7 @@ pickle. It acts greedily among the moves the environment marks valid.
 ## Provenance
 
 Weights and training record are copied byte for byte from
-[popgen](https://github.com/darg-labs/popgen) at `0991d7a`
+[popgen](https://github.com/darg-labs/popgen) at `5115e1f`
 (`crates/popgen-gym/results/learned/commute_ppo_v0.{npz,json}`), where they
 were produced by `examples/python/train_commute_ppo.py`. `graith eval`
 re-ran both sealed evaluations through the bundle and reproduced popgen's

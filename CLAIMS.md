@@ -19,9 +19,9 @@ repository's committed per-episode rows:
 
 | provider | commit | rows compared |
 |---|---|---|
-| [popgen](https://github.com/darg-labs/popgen) | `0991d7a2b7cd37a5ae0845e1dac5a398381f1470` | `baselines_spatial_v0.csv`, `baselines_heldout_v0.csv`, policy `learned` |
+| [popgen](https://github.com/darg-labs/popgen) | `5115e1f8dcf796f94775841f500bbdaffe74ae31` | `baselines_spatial_v0.csv`, `baselines_heldout_v0.csv`, policy `learned` |
 | [waremax](https://github.com/darg-labs/waremax) | `9a51dd29ca04d98be36640c065c7f1b0e923357b` | `baselines_v1.csv`, `baselines_v1_hard.csv`, policy `auction` |
-| [rus](https://github.com/darg-labs/rus) | `884e843553b4256d0ca9e4d6501165b28a391561` | `baselines_v0.csv`, policy `scripted` |
+| [rus](https://github.com/darg-labs/rus) | `e96ab67b102a25e21e531c640d967a4d73d4ed09` | `baselines_v0.csv`, policy `scripted` |
 | [haud](https://github.com/darg-labs/haud) | `9851fc5b609c2a079c7bf40cf8c61512c84ada22` | `receipts/llm/runs.jsonl`, condition `shield` (imported, see L1) |
 
 Command: `python tools/crosscheck_sources.py --sources ..` with the four
