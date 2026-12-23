@@ -87,35 +87,53 @@ def cmd_scan(a) -> int:
 
 
 def cmd_eval(a) -> int:
-    from graith.evaluate import EvalError, compare, make_receipt, run_evaluation, write_receipt
+    from graith.evaluate import EvalError, comparison, make_receipt, render_comparison, run_evaluation, write_receipt
     from graith.lock import lock
     from graith.receipts import expected_seeds, load_receipt
 
+    results = []
+
+    def message(text, **kwargs):
+        if not a.json:
+            print(text, **kwargs)
+
+    def finish(code):
+        if a.json:
+            print(json.dumps(results, allow_nan=False))
+        return code
+
     b = open_bundle(a.path)
     if a.write and b.archive:
-        print("--write needs a bundle folder, not an archive")
-        return 2
+        error = "--write needs a bundle folder, not an archive"
+        results.append({"status": "error", "error": error})
+        message(error)
+        return finish(2)
     if a.write and a.limit is not None:
-        print("--write needs the full seed range; drop --limit")
-        return 2
+        error = "--write needs the full seed range; drop --limit"
+        results.append({"status": "error", "error": error})
+        message(error)
+        return finish(2)
     evs = [b.evaluation(a.id)] if a.id else b.evaluations()
     if not evs:
-        print(f"{b.label} declares no evaluation")
-        return 1
+        message(f"{b.label} declares no evaluation")
+        return finish(1)
     ok = True
     for ev in evs:
+        entry = {"id": ev["id"], "env_id": ev["env_id"]}
         if ev.get("needs") and not a.with_external:
-            print(f"skip {ev['id']}: needs {ev['needs']} (pass --with-external to run it)\n")
+            results.append({**entry, "status": "skipped", "needs": ev["needs"]})
+            message(f"skip {ev['id']}: needs {ev['needs']} (pass --with-external to run it)\n")
             continue
         seeds = expected_seeds(ev)
         if a.limit:
             seeds = seeds[: a.limit]
-        print(f"running {ev['id']}: {ev['env_id']}, {len(seeds)} seed(s) "
+        message(f"running {ev['id']}: {ev['env_id']}, {len(seeds)} seed(s) "
               f"({seeds[0]}-{seeds[-1]}){', shielded' if ev.get('shielded') else ''}", flush=True)
         try:
             rows = run_evaluation(b, ev, seeds, jobs=a.jobs)
         except (EvalError, RuntimeError, ImportError) as e:
-            print(f"  error: {e}")
+            results.append({**entry, "status": "error", "error": str(e)})
+            message(f"  error: {e}")
             ok = False
             continue
         if a.write:
@@ -125,16 +143,22 @@ def cmd_eval(a) -> int:
             path = write_receipt(b, ev, rec)
             lock(b.root)
             b = open_bundle(b.root)
-            print(f"  wrote {path} and re-locked [files]")
+            results.append({**entry, "status": "written", "path": str(path)})
+            message(f"  wrote {path} and re-locked [files]")
             continue
         if not b.path(ev["results"]).is_file():
-            print(f"  no receipt at {ev['results']}: run with --write to create it")
+            results.append({**entry, "status": "error", "error": f"no receipt at {ev['results']}"})
+            message(f"  no receipt at {ev['results']}: run with --write to create it")
             ok = False
             continue
-        good, text = compare(ev, load_receipt(b, ev), rows)
-        print(text + "\n")
-        ok &= good
-    return 0 if ok else 1
+        receipt = load_receipt(b, ev)
+        result = comparison(ev, receipt, rows)
+        if a.json:
+            results.append({**result, "status": "reproduced" if result["reproduced"] else "different"})
+        else:
+            print(render_comparison(result, ev, receipt, rows) + "\n")
+        ok &= result["reproduced"]
+    return finish(0 if ok else 1)
 
 
 def cmd_run(a) -> int:
@@ -323,6 +347,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--limit", type=int, help="only the first N seeds (a quick check)")
     s.add_argument("--write", action="store_true", help="write the receipt instead of comparing")
     s.add_argument("--with-external", action="store_true", help="also run evaluations that need an external resource")
+    s.add_argument("--json", action="store_true", help="emit one JSON list of evaluation results")
     s.set_defaults(fn=cmd_eval)
 
     s = sub.add_parser("run", help="run one episode, behind the shield when the bundle has one")
@@ -375,6 +400,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return int(args.fn(args) or 0)
     except BundleError as e:
+        if args.fn is cmd_eval and args.json:
+            print(json.dumps([{"status": "error", "error": str(e)}]))
+            return 2
         print(f"graith: {e}", file=sys.stderr)
         return 2
 

@@ -143,6 +143,14 @@ runs them only through `graith eval`; `graith run` warns when given one.
 `graith eval --write` requires the full seed range and refuses `--limit`
 before running an episode.
 
+**Reading a comparison.** `graith eval PATH --json` prints a list in evaluation
+order. For a comparison, each item gives the evaluation and environment IDs,
+episode count, mode (`episode` or `mean`), verdict (`reproduced`) and
+`differing_seeds` for episode comparisons. Each metric includes the receipt
+and rerun summaries, the rerun mean minus the receipt mean, the largest absolute
+episode difference, the tolerance and the pass flag. Skips carry `needs` and
+errors carry `error`. This output does not change the receipt format.
+
 #### Metric sources
 
 | source | value per episode |

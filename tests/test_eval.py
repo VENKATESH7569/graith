@@ -59,6 +59,8 @@ def test_eval_limit_and_unknown_id(bundle_dir, capsys):
     assert main(["eval", str(bundle_dir), "--limit", "3"]) == 0
     assert "3 episode(s)" in capsys.readouterr().out
     assert main(["eval", str(bundle_dir), "--id", "nope"]) == 2
+    assert main(["eval", str(bundle_dir), "--id", "nope", "--json"]) == 2
+    assert json.loads(capsys.readouterr().out)[0]["status"] == "error"
 
 
 @pytest.mark.parametrize("limit", ["3", "0"])
@@ -100,3 +102,51 @@ def test_space_fingerprint_mismatch(bundle_dir, capsys):
     (bundle_dir / "graith.toml").write_text(text)
     assert main(["eval", str(bundle_dir)]) == 1
     assert "space fingerprint mismatch" in capsys.readouterr().out
+
+
+def test_eval_json_comparison(bundle_dir, capsys):
+    args = ["eval", str(bundle_dir), "--json"]
+    assert main(args) == 0
+    result, = json.loads(capsys.readouterr().out)
+    assert result["id"] == "line" and result["mode"] == "episode"
+    assert result["reproduced"] and result["episodes"] == 10
+    metric = result["metrics"]["return"]
+    assert metric["receipt"] == metric["rerun"]
+    assert "ci95" in metric["receipt"] and metric["ok"]
+    assert metric["delta_mean"] == metric["max_abs_delta_episode"] == 0
+    assert result["differing_seeds"] == []
+
+    p = bundle_dir / "receipts" / "line.json"
+    rec = json.loads(p.read_text())
+    rec["episodes"][2]["return"] += 0.25
+    from graith.receipts import summarise_episodes
+
+    rec["metrics"] = summarise_episodes(rec["episodes"], list(rec["metrics"]))
+    p.write_text(json.dumps(rec))
+    lock(bundle_dir)
+    assert main(args) == 1
+    result, = json.loads(capsys.readouterr().out)
+    assert not result["reproduced"] and result["differing_seeds"] == [102]
+    metric = result["metrics"]["return"]
+    assert not metric["ok"] and metric["max_abs_delta_episode"] == 0.25
+    assert metric["delta_mean"] == pytest.approx(-0.025)
+
+
+def test_eval_json_skip_and_error(bundle_dir, capsys, monkeypatch):
+    from graith import evaluate
+
+    p = bundle_dir / "graith.toml"
+    p.write_text(p.read_text().replace("deterministic = true", 'needs = "simulator"\ndeterministic = true'))
+    lock(bundle_dir)
+    args = ["eval", str(bundle_dir), "--json"]
+    assert main(args) == 0
+    result, = json.loads(capsys.readouterr().out)
+    assert result["status"] == "skipped" and result["needs"] == "simulator"
+
+    def fail(*args, **kwargs):
+        raise RuntimeError("no simulator")
+
+    monkeypatch.setattr(evaluate, "run_evaluation", fail)
+    assert main([*args, "--with-external"]) == 1
+    result, = json.loads(capsys.readouterr().out)
+    assert result["status"] == "error" and result["error"] == "no simulator"
