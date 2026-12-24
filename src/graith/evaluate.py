@@ -178,7 +178,7 @@ def tolerance_for(ev: dict[str, Any], metric: str) -> float:
     return float(tol or 0.0)
 
 
-def compare(ev: dict[str, Any], receipt: dict[str, Any], rows: list[dict[str, Any]]) -> tuple[bool, str]:
+def comparison(ev: dict[str, Any], receipt: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Compare re-run episodes with the receipt. Deterministic evaluations are
     compared episode by episode (to the receipt's 6 decimals plus the stated
     tolerance); others by each metric's mean, within its tolerance."""
@@ -186,18 +186,15 @@ def compare(ev: dict[str, Any], receipt: dict[str, Any], rows: list[dict[str, An
     seeds = [r["seed"] for r in rows]
     rec_rows = [by_seed[s] for s in seeds if s in by_seed]
     names = [m["name"] for m in ev["metrics"]]
-    digits = {m["name"]: int(m.get("digits", 1)) for m in ev["metrics"]}
     new = summarise_episodes(rows, names)
     old = summarise_episodes(rec_rows, names)
     ok = len(rec_rows) == len(rows)
-    lines = [f"evaluation {ev['id']} on {ev['env_id']}: {len(rows)} episode(s), "
-             + ("compared episode by episode" if ev["deterministic"] else "compared by mean within tolerance"),
-             "",
-             f"  {'metric':24} {'receipt':>20} {'re-run':>20} {'Δ mean':>10} {'max |Δ| ep':>11}  status",
-             ]
+    metrics = {}
     for n in names:
         if n not in new or n not in old:
-            lines.append(f"  {n:24} {'—':>20} {'—':>20} {'':>10} {'':>11}  missing")
+            metrics[n] = {"receipt": old.get(n), "rerun": new.get(n), "ok": False,
+                          "tolerance": tolerance_for(ev, n), "delta_mean": None,
+                          "max_abs_delta_episode": None}
             ok = False
             continue
         tol = tolerance_for(ev, n)
@@ -209,21 +206,54 @@ def compare(ev: dict[str, Any], receipt: dict[str, Any], rows: list[dict[str, An
         else:
             good = abs(dmean) <= tol + 1e-9
         ok &= good
-        d = digits[n]
-        lines.append(f"  {n:24} {fmt(old[n], d):>20} {fmt(new[n], d):>20} {dmean:>+10.{max(d, 3)}f} "
-                     f"{dmax:>11.{max(d, 3)}g}  {'ok' if good else 'DIFFERS'}")
+        metrics[n] = {"receipt": old[n], "rerun": new[n], "delta_mean": dmean,
+                      "max_abs_delta_episode": dmax, "tolerance": tol, "ok": good}
+    bad = []
     if ev["deterministic"]:
         bad = [r["seed"] for r, o in zip(rows, rec_rows)
                if any(abs((r[n] or 0.0) - (o[n] or 0.0)) > tolerance_for(ev, n) + 1e-6 for n in names)]
-        if bad:
-            lines.append(f"\n  episodes that differ: seeds {bad[:20]}{' …' if len(bad) > 20 else ''}")
-            for s in bad[:3]:
-                o, r = by_seed[s], next(x for x in rows if x["seed"] == s)
-                diff = {n: (o.get(n), r.get(n)) for n in names if o.get(n) != r.get(n)}
-                lines.append(f"    seed {s}: " + ", ".join(f"{k} {a} -> {b}" for k, (a, b) in diff.items()))
+    return {"id": ev["id"], "env_id": ev["env_id"], "episodes": len(rows),
+            "mode": "episode" if ev["deterministic"] else "mean", "metrics": metrics,
+            "differing_seeds": bad, "reproduced": ok}
+
+
+def render_comparison(result, ev, receipt, rows) -> str:
+    """Retain the text report, including examples from the first three differing seeds."""
+    digits = {m["name"]: int(m.get("digits", 1)) for m in ev["metrics"]}
+    names = result["metrics"]
+    ok = result["reproduced"]
+    lines = [f"evaluation {result['id']} on {result['env_id']}: {result['episodes']} episode(s), "
+             + ("compared episode by episode" if result["mode"] == "episode" else "compared by mean within tolerance"),
+             "",
+             f"  {'metric':24} {'receipt':>20} {'re-run':>20} {'Δ mean':>10} {'max |Δ| ep':>11}  status",
+             ]
+    for n, metric in names.items():
+        if metric["delta_mean"] is None:
+            lines.append(f"  {n:24} {'—':>20} {'—':>20} {'':>10} {'':>11}  missing")
+            continue
+        d = digits[n]
+        good = metric["ok"]
+        dmean, dmax = metric["delta_mean"], metric["max_abs_delta_episode"]
+        lines.append(f"  {n:24} {fmt(metric['receipt'], d):>20} {fmt(metric['rerun'], d):>20}"
+                     f" {dmean:>+10.{max(d, 3)}f} "
+                     f"{dmax:>11.{max(d, 3)}g}  {'ok' if good else 'DIFFERS'}")
+    bad = result["differing_seeds"]
+    if bad:
+        by_seed = {int(e["seed"]): e for e in receipt["episodes"]}
+        lines.append(f"\n  episodes that differ: seeds {bad[:20]}{' …' if len(bad) > 20 else ''}")
+        for s in bad[:3]:
+            o, r = by_seed[s], next(x for x in rows if x["seed"] == s)
+            diff = {n: (o.get(n), r.get(n)) for n in names if o.get(n) != r.get(n)}
+            lines.append(f"    seed {s}: " + ", ".join(f"{k} {a} -> {b}" for k, (a, b) in diff.items()))
     lines.append("")
     lines.append(f"  => {'REPRODUCED' if ok else 'DOES NOT MATCH THE RECEIPT'}")
-    return ok, "\n".join(lines)
+    return "\n".join(lines)
+
+
+def compare(ev: dict[str, Any], receipt: dict[str, Any], rows: list[dict[str, Any]]) -> tuple[bool, str]:
+    """Compatibility wrapper for callers expecting the verdict and text."""
+    result = comparison(ev, receipt, rows)
+    return result["reproduced"], render_comparison(result, ev, receipt, rows)
 
 
 def write_receipt(bundle: Bundle, ev: dict[str, Any], receipt: dict[str, Any]) -> Path:

@@ -137,3 +137,4 @@ shielded minus unshielded, paired, +0.8 points (95% CI ±1.1).
 |---|---|---|
 | T1 | `ruff` and `pytest` pass on Python 3.10, 3.11 and 3.12, and `graith verify --all skills` passes with an up-to-date index | [CI run 50927303092](https://github.com/darg-labs/graith/actions/runs/50927303092) at `0f98fa1`, [CI run 50935399109](https://github.com/darg-labs/graith/actions/runs/50935399109) at `26233a1` |
 | T2 | Locally: 67 tests pass on Python 3.12 with haud installed; on 3.10 without haud, 60 pass and 2 that need haud are skipped | `pytest` |
+| T3 | Evaluation JSON distinguishes a reproduced receipt, a changed episode, a skipped resource and a runner error | `python -m pytest tests/test_eval.py -k eval_json` using the generated line bundle |
