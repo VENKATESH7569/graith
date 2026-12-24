@@ -87,7 +87,8 @@ def cmd_scan(a) -> int:
 
 
 def cmd_eval(a) -> int:
-    from graith.evaluate import EvalError, comparison, make_receipt, render_comparison, run_evaluation, write_receipt
+    from graith import evaluate, shield_report
+    from graith.evaluate import EvalError, comparison, make_receipt, render_comparison, write_receipt
     from graith.lock import lock
     from graith.receipts import expected_seeds, load_receipt
 
@@ -130,7 +131,10 @@ def cmd_eval(a) -> int:
         message(f"running {ev['id']}: {ev['env_id']}, {len(seeds)} seed(s) "
               f"({seeds[0]}-{seeds[-1]}){', shielded' if ev.get('shielded') else ''}", flush=True)
         try:
-            rows = run_evaluation(b, ev, seeds, jobs=a.jobs)
+            if ev.get("shield_report") and ev.get("shielded"):
+                rows, fresh = evaluate.run_evaluation_with_report(b, ev, seeds, jobs=a.jobs)
+            else:
+                rows, fresh = evaluate.run_evaluation(b, ev, seeds, jobs=a.jobs), None
         except (EvalError, RuntimeError, ImportError) as e:
             results.append({**entry, "status": "error", "error": str(e)})
             message(f"  error: {e}")
@@ -141,10 +145,15 @@ def cmd_eval(a) -> int:
             b = open_bundle(b.root)
             rec = make_receipt(b, ev, rows, ev["command"])
             path = write_receipt(b, ev, rec)
+            written = {"path": str(path)}
+            if fresh is not None:
+                shield_report.write(b, ev, fresh)
+                written["shield_report"] = str(b.path(ev["shield_report"]))
             lock(b.root)
             b = open_bundle(b.root)
-            results.append({**entry, "status": "written", "path": str(path)})
-            message(f"  wrote {path} and re-locked [files]")
+            results.append({**entry, "status": "written", **written})
+            also = f" and {written['shield_report']}" if fresh is not None else ""
+            message(f"  wrote {path}{also} and re-locked [files]")
             continue
         if not b.path(ev["results"]).is_file():
             results.append({**entry, "status": "error", "error": f"no receipt at {ev['results']}"})
@@ -153,10 +162,26 @@ def cmd_eval(a) -> int:
             continue
         receipt = load_receipt(b, ev)
         result = comparison(ev, receipt, rows)
+        if fresh is not None:
+            if b.path(ev["shield_report"]).is_file():
+                committed = shield_report.load(b, ev)
+                if a.limit:
+                    committed = shield_report.restrict(committed, seeds)
+                sr = shield_report.compare_totals(ev, committed, fresh)
+            else:
+                sr = {"path": ev["shield_report"], "reproduced": False, "error": "missing"}
+            result["shield_report"] = sr
+            result["reproduced"] = result["reproduced"] and sr["reproduced"]
         if a.json:
             results.append({**result, "status": "reproduced" if result["reproduced"] else "different"})
         else:
-            print(render_comparison(result, ev, receipt, rows) + "\n")
+            print(render_comparison(result, ev, receipt, rows))
+            sr = result.get("shield_report")
+            if sr and sr.get("error"):
+                print(f"  no shield report at {sr['path']}: run with --write to create it")
+            elif sr:
+                print(shield_report.render(sr))
+            print()
         ok &= result["reproduced"]
     return finish(0 if ok else 1)
 

@@ -8,6 +8,21 @@ Every number quoted here is listed in [`CLAIMS.md`](CLAIMS.md) with its receipt.
 
 ## [Unreleased]
 
+### Added
+
+- Bundles can carry a haud run report per evaluation; `graith verify` checks
+  it and `graith eval` regenerates it. The optional `shield_report` key on a
+  shielded `[[evaluation]]` names a `haud/report-0.1` file, hashed in
+  `[files]`; `verify` checks its format (no haud needed), seeds, rules and
+  shield fallback against the bundle, and `eval` re-records it with haud's
+  `RunRecorder` and diffs the totals (`eval --write` writes it). Older graith
+  releases reject bundles that use the key (#41).
+
+### Changed
+
+- CI installs haud at its v0.2.0 release (`b27a77b`), the first with
+  `haud.report`; the catalogue bundles keep their own pins.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added

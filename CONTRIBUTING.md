@@ -15,8 +15,8 @@ pip install -e ".[dev]"
 ruff check src tests tools && pytest
 ```
 
-The shield tests need haud, which builds from Rust source (`pip install
-"haud @ git+https://github.com/darg-labs/haud@9851fc5b609c2a079c7bf40cf8c61512c84ada22#subdirectory=python"`);
+The shield and shield-report tests need haud, which builds from Rust source (`pip install
+"haud @ git+https://github.com/darg-labs/haud@b27a77b8a214c3ef1895094f86a8036edeebb85b#subdirectory=python"`);
 without it they are skipped. To re-run a catalogue skill, install its
 providers with `graith deps skills/NAME > deps.txt && pip install -r deps.txt`,
 then `graith eval skills/NAME`. Before opening a pull request, also run what

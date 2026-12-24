@@ -233,6 +233,7 @@
         "headline": {"type": "string"},
         "higher_is_better": {"type": "boolean"},
         "results": {"$ref": "#/$defs/path"},
+        "shield_report": {"$ref": "#/$defs/path", "description": "Optional haud run report (haud/report-0.1) of this evaluation's episodes; needs shielded = true."},
         "command": {"type": "string"},
         "deterministic": {"type": "boolean"},
         "tolerance": {

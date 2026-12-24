@@ -2,7 +2,8 @@
 
 Checks, in order: manifest schema; semantic rules; every file hashed and
 every hash matching; no unlisted files; haud rules parse; every declared
-evaluation has a receipt that matches it; the skill card and SKILL.md are
+evaluation has a receipt that matches it, and a valid haud run report that
+matches it when it names one; the skill card and SKILL.md are
 present and well-formed; signatures, if any.
 """
 
@@ -109,6 +110,8 @@ def verify(bundle: Bundle, pubkeys: list[str] | None = None, require_signature: 
             if origin == "imported":
                 rep.note("receipts", f"{ev['id']}: imported from {rec['imported_from']['repo']} "
                                      f"{rec['imported_from']['file']}; not yet re-run by graith eval")
+        if ev.get("shield_report"):
+            _check_shield_report(bundle, ev, rep)
 
     # -- card and SKILL.md
     for msg in card_problems(bundle):
@@ -126,6 +129,34 @@ def verify(bundle: Bundle, pubkeys: list[str] | None = None, require_signature: 
 
     verify_signatures(bundle, rep, pubkeys or [], require_signature)
     return rep
+
+
+def _check_shield_report(bundle: Bundle, ev: dict, rep: Report) -> None:
+    from graith import shield_report
+
+    rel = ev["shield_report"]
+    if not (bundle.root / rel).is_file():
+        rep.error("shield_report", f"{ev['id']}: shield report {rel} is missing")
+        return
+    try:
+        sr = shield_report.load(bundle, ev)
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
+        rep.error("shield_report", f"{ev['id']}: {rel} is not valid JSON: {e}")
+        return
+    probs = shield_report.format_problems(sr)
+    if probs:
+        rep.error("shield_report", f"{ev['id']}: {rel} is not a valid haud/report-0.1 report: " + "; ".join(probs))
+        return
+    errs, notes = shield_report.envelope_problems(bundle, ev, sr)
+    for e in errs:
+        rep.error("shield_report", f"{ev['id']}: {e}")
+    for n in notes:
+        rep.note("shield_report", f"{ev['id']}: {n}")
+    if not errs:
+        t = sr["totals"]
+        rep.ok("shield_report", f"{ev['id']}: {rel}: {len(sr['rules'])} rule(s), {t['episodes']} episode(s), "
+                                f"{t['interventions']} intervention(s), {t['violations']} shield-seen and "
+                                f"{t['env_violations']} environment-flagged violation(s)")
 
 
 def verify_path(path: str | Path, **kw) -> Report:

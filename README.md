@@ -115,7 +115,10 @@ The manifest has five parts (full reference: [docs/spec.md](docs/spec.md)):
   without an envelope carries a note saying why, and `verify` warns about it.
 - **`[[evaluation]]`**: environment, sealed seed range, metrics, the receipt
   file, the command that produced it, the package versions, a comparison
-  tolerance and cited reference numbers.
+  tolerance and cited reference numbers. A shielded evaluation can also carry
+  haud's run report (`shield_report`, format `haud/report-0.1`): `verify`
+  checks its seeds, rules and fallback against the bundle, and `eval`
+  re-records it and diffs the totals ([spec](docs/spec.md#shield-reports)).
 - **`[files]`**: SHA-256 of every file. `graith lock` rewrites it.
 
 ## The CLI
@@ -124,9 +127,9 @@ The manifest has five parts (full reference: [docs/spec.md](docs/spec.md)):
 |---|---|
 | `graith new DIR` | scaffold a bundle that verifies except for its evidence |
 | `graith lock DIR` | write the SHA-256 of every file into `[files]` |
-| `graith verify PATH [--all]` | check schema, hashes, rules, receipts (seed coverage, summaries, payload hashes), card, SKILL.md and signatures; offline |
+| `graith verify PATH [--all]` | check schema, hashes, rules, receipts (seed coverage, summaries, payload hashes), haud shield reports, card, SKILL.md and signatures; offline |
 | `graith scan PATH` | pre-run review that executes nothing: flags pickled payloads, unpinned models, a required shield with no rules and unpinned git sources as **high**; Python code in the bundle and off-machine endpoints as **review**; a missing envelope as **info**. `--fail-on` sets the CI threshold |
-| `graith eval PATH` | re-run the declared evaluations and diff against the receipts: episode by episode for deterministic environments, by mean within tolerance otherwise. `--json` reports metric deltas, differing seeds, skips and errors as a list. `--write` records new receipts and cannot be combined with `--limit` |
+| `graith eval PATH` | re-run the declared evaluations and diff against the receipts: episode by episode for deterministic environments, by mean within tolerance otherwise. `--json` reports metric deltas, differing seeds, skips and errors as a list. An evaluation with a `shield_report` also re-records haud's run report and diffs its totals. `--write` records new receipts (and shield reports) and cannot be combined with `--limit` |
 | `graith run PATH` | run one episode, behind the haud shield when the bundle has rules; refuses `--no-shield` when the shield is required, refuses bundles with high scan findings unless `--force`, and warns on sealed seeds |
 | `graith pack DIR` | write a deterministic `.graith` archive (same input, same bytes) |
 | `graith card PATH` / `graith skill-md PATH` | render the skill card, or SKILL.md, from the bundle |

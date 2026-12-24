@@ -38,8 +38,9 @@ Walks right along a line until it reaches the goal cell.
 
 
 def manifest(env_id="GraithTest/Line-v0", spaces_sha="0" * 64, shielded=False, deterministic=True,
-             tolerance=None, rules=True, require=False):
+             tolerance=None, rules=True, require=False, shield_report=False):
     tol = f"tolerance = {tolerance}\n" if tolerance is not None else ""
+    report = 'shield_report = "receipts/line.haud.json"\n' if shield_report else ""
     safety = ('rules = ["safety/rules.lp"]\nfallback = "first_safe"\n' if rules else
               'note = "test bundle without an envelope"\n')
     return f'''graith = "0.1"
@@ -89,7 +90,7 @@ metrics = [
 ]
 headline = "return"
 results = "receipts/line.json"
-command = "graith eval . --id line"
+{report}command = "graith eval . --id line"
 deterministic = {str(deterministic).lower()}
 shielded = {str(shielded).lower()}
 {tol}packages = {{ gymnasium = "1" }}

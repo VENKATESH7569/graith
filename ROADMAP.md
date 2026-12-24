@@ -37,7 +37,6 @@ and the other Darg Labs projects are on the
 - Measure whether the catalogue receipts reproduce across OSes and CPU architectures ([#33](https://github.com/darg-labs/graith/issues/33)).
 - Measure the shield's cost per decision ([#35](https://github.com/darg-labs/graith/issues/35)).
 - Measure what `graith scan` catches, on a planted-bundle corpus with a sealed half ([#36](https://github.com/darg-labs/graith/issues/36)).
-- Carry a haud run report with each shielded evaluation, and have `graith verify` check it and `graith eval` regenerate it ([#41](https://github.com/darg-labs/graith/issues/41)).
 
 ## Later
 

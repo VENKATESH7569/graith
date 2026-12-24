@@ -111,31 +111,62 @@ def _prepare(bundle: Bundle, ev: dict[str, Any], shielded: bool):
     return env, policy
 
 
-def _run_seeds(root: str, eval_id: str, seeds: list[int], shielded: bool) -> list[dict[str, Any]]:
+def _recorder(bundle: Bundle, ev: dict[str, Any], env):
+    """``env`` (already shielded) inside haud's RunRecorder, for the evaluation's shield report."""
+    try:
+        from haud.report import RunRecorder
+    except ImportError as e:  # haud older than its run reports (haud/report-0.1)
+        raise EvalError("re-recording the shield report needs haud with haud.report (darg-labs/haud ab6045f "
+                        "or later)") from e
+    pol = bundle.manifest.get("policy") or {}
+    return RunRecorder(env, f"{bundle.name} {bundle.version}: {ev['id']}", env_id=ev["env_id"],
+                       policy=pol.get("description") or pol.get("kind"), command=ev.get("command"))
+
+
+def _run_seeds(root: str, eval_id: str, seeds: list[int], shielded: bool, record: bool = False):
     bundle = open_bundle(root)
     ev = bundle.evaluation(eval_id)
     env, policy = _prepare(bundle, ev, shielded)
+    if record:
+        env = _recorder(bundle, ev, env)
     rows = []
     for s in seeds:
         ep = run_episode(env, policy, s, int(ev.get("max_steps", DEFAULT_MAX_STEPS)))
         rows.append(episode_row(ev, s, ep))
+    report = env.report() if record else None
     env.close()
-    return rows
+    return (rows, report) if record else rows
 
 
 def run_evaluation(bundle: Bundle, ev: dict[str, Any], seeds: list[int] | None = None,
                    jobs: int = 1) -> list[dict[str, Any]]:
+    return run_evaluation_with_report(bundle, ev, seeds, jobs, record=False)[0]
+
+
+def run_evaluation_with_report(bundle: Bundle, ev: dict[str, Any], seeds: list[int] | None = None,
+                               jobs: int = 1, record: bool | None = None):
+    """Episode rows and, when the evaluation names a ``shield_report`` (or ``record``
+    is true), a fresh haud run report of the same episodes (else None)."""
     seeds = seeds if seeds is not None else expected_seeds(ev)
     shielded = bool(ev.get("shielded", False))
+    record = bool(ev.get("shield_report")) and shielded if record is None else record
     root = str(bundle.archive or bundle.root)
     if jobs <= 1 or len(seeds) < 2:
-        return _run_seeds(str(bundle.root), ev["id"], seeds, shielded)
+        out = _run_seeds(str(bundle.root), ev["id"], seeds, shielded, record)
+        return out if record else (out, None)
     chunks = [seeds[i::jobs] for i in range(jobs) if seeds[i::jobs]]
     with ProcessPoolExecutor(max_workers=len(chunks), mp_context=multiprocessing.get_context("spawn")) as pool:
         parts = list(pool.map(_run_seeds, [root] * len(chunks), [ev["id"]] * len(chunks), chunks,
-                              [shielded] * len(chunks)))
+                              [shielded] * len(chunks), [record] * len(chunks)))
+    if record:
+        from graith.shield_report import merge
+
+        report = merge([p[1] for p in parts])
+        parts = [p[0] for p in parts]
+    else:
+        report = None
     rows = [r for part in parts for r in part]
-    return sorted(rows, key=lambda r: r["seed"])
+    return sorted(rows, key=lambda r: r["seed"]), report
 
 
 def environment_record(bundle: Bundle) -> dict[str, Any]:
@@ -278,4 +309,5 @@ def command_line() -> str:
     return " ".join(args)
 
 
-__all__ = ["compare", "load_receipt", "make_receipt", "run_episode", "run_evaluation", "write_receipt"]
+__all__ = ["compare", "load_receipt", "make_receipt", "run_episode", "run_evaluation", "run_evaluation_with_report",
+           "write_receipt"]

@@ -34,6 +34,7 @@ my-skill/
   policy/...           payload files (any layout)
   safety/*.lp|*.txt    haud rules
   receipts/*.json      one receipt per [[evaluation]]
+  receipts/*.haud.json optional haud run report per shielded [[evaluation]]
   signatures/*.json    optional signatures (not hashed)
 ```
 
@@ -128,6 +129,7 @@ Each `[[evaluation]]` declares one measurement and names its receipt:
 | `headline` | the metric quoted in summaries; must be one of `metrics` |
 | `higher_is_better` | optional |
 | `results` | path of the receipt |
+| `shield_report` | optional: path of haud's run report for this evaluation's episodes ([Shield reports](#shield-reports)); needs `shielded = true` |
 | `command` | the command that re-runs it |
 | `deterministic` | `true`: re-runs must match the receipt episode by episode |
 | `tolerance` | required when not deterministic: a number (absolute, on every metric's mean) or a table per metric, with `"*"` as the default |
@@ -186,6 +188,43 @@ The summary is a function of the episodes: `verify` recomputes it and fails
 if it differs, so editing a headline number without its episodes is caught.
 `payload_sha256` binds a receipt to the exact payload: replace the weights
 and every receipt made with the old weights fails `verify`.
+
+## Shield reports
+
+A shielded evaluation may carry haud's own record of what the shield did:
+`shield_report = "receipts/<id>.haud.json"`, a
+[`haud/report-0.1`](https://github.com/darg-labs/haud/blob/main/docs/evidence.md)
+run report (the rules checked with the text each came from, the seeds, and
+per-episode and total counts of interventions, blocked actions, traps and
+violations, with the shield's own `violations` kept apart from the
+environment's `env_violations`). It is hashed in `[files]` like every other
+file.
+
+`graith verify` checks, without needing haud, that the file is a valid
+`haud/report-0.1` report (haud's structural checks: unique rule IDs, totals
+equal to the sum over episodes, one seed per episode), and that it belongs to
+the evaluation:
+
+- its seeds are exactly the evaluation's seed range;
+- its `env_id`, when given, is the evaluation's;
+- every rule in the bundle's rule files appears in it (matched on the ASP or
+  the source text), and, unless the bundle has `instance_rules`, it has no
+  other rules (per-task rules change after every reset and are only noted);
+- the shield's `on_unsafe` and `fallback` are what `safety.fallback` gives
+  (`block` → `block`/`first_safe`; `first_safe` or `random` → `replace` with
+  that fallback).
+
+`graith eval` re-records the report with haud's `RunRecorder` while it re-runs
+the episodes, and diffs the totals against the committed report: every total
+for a deterministic evaluation; the episode count and both violation counts
+otherwise (the other totals are shown). With `--limit` the committed report
+is cut to the same seeds first. `graith eval --write` writes the fresh report
+together with the receipt. Re-recording needs haud with `haud.report`
+(darg-labs/haud `ab6045f` or later).
+
+The key was added in graith 0.3 without changing the format version: bundles
+that do not use it are unchanged, and older graith releases reject a bundle
+that does (the evaluation table allows no unknown keys).
 
 ## Files
 
@@ -289,7 +328,8 @@ refuse to run when the installed environment's fingerprint differs.
    when haud is installed, every rule file compiles with haud;
 5. every evaluation has a receipt that matches the manifest, covers the
    declared seeds exactly once, has a summary equal to its episodes, and was
-   produced with the bundle's payload;
+   produced with the bundle's payload; and a shield report, when it names one,
+   that is a valid `haud/report-0.1` report for its seeds, rules and fallback;
 6. the card has its two sections and SKILL.md's frontmatter names the skill
    and says when to use it;
 7. signatures, if any.

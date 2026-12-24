@@ -106,6 +106,10 @@ def semantic_errors(m: dict[str, Any]) -> list[str]:
         ids.add(eid)
         if isinstance(ev.get("results"), str):
             must_hash.append(ev["results"])
+        if isinstance(ev.get("shield_report"), str):
+            must_hash.append(ev["shield_report"])
+            if not ev.get("shielded"):
+                errs.append(f"evaluation {eid}: shield_report needs shielded = true")
         seeds = ev.get("seeds") or {}
         if isinstance(seeds.get("first"), int) and isinstance(seeds.get("last"), int) \
                 and seeds["first"] > seeds["last"]:
