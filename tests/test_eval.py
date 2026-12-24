@@ -6,7 +6,7 @@ import pytest
 
 from graith.bundle import open_bundle
 from graith.cli import main
-from graith.evaluate import compare, run_evaluation
+from graith.evaluate import EvalError, compare, episode_row, metric_value, run_evaluation
 from graith.lock import lock
 from graith.receipts import load_receipt
 from graith.stats import summarize, t_crit95
@@ -150,3 +150,72 @@ def test_eval_json_skip_and_error(bundle_dir, capsys, monkeypatch):
     assert main([*args, "--with-external"]) == 1
     result, = json.loads(capsys.readouterr().out)
     assert result["status"] == "error" and result["error"] == "no simulator"
+
+
+@pytest.mark.parametrize(("source", "expected"), [
+    ("return", 8.5),
+    ("steps", 2.0),
+    ("info.goals.done", 3.0),
+    ("info_any.hit", 1.0),
+    ("info_any.reset", 0.0),
+    ("info_sum.hit", 1.0),
+    ("info_sum.cost", 7.0),
+    ("info_max.cost", 5.0),
+    ("info.goals.done/info.goals.total", 0.75),
+    ("info_sum.cost/steps", 3.5),
+    ("info.missing", None),
+    ("info_sum.missing", None),
+    ("info.missing/steps", None),
+    ("return/info.missing", None),
+    ("return/info.hit", None),
+])
+def test_metric_sources(source, expected):
+    infos = [
+        {"cost": 99, "hit": True, "reset": True},
+        {"cost": 5, "hit": True, "reset": False},
+        {"cost": 2, "hit": False, "reset": False, "goals": {"done": 3, "total": 4}},
+    ]
+    assert metric_value(source, 8.5, 2, infos) == expected
+
+
+def test_metric_without_steps():
+    assert metric_value("info_max.cost", 0, 0, []) == 0
+    assert metric_value("info_max.cost", 0, 0, [{"cost": 99}]) == 0
+    assert metric_value("info.cost", 0, 0, []) is None
+    with pytest.raises(EvalError, match="unknown metric source"):
+        metric_value("info_min.cost", 0, 1, [{}, {"cost": 2}])
+
+
+def test_episode_row_scales_only_available_values():
+    ev = {"metrics": [
+        {"name": "percent", "source": "return/steps", "scale": 100},
+        {"name": "absent", "source": "info.missing", "scale": 100},
+    ]}
+    ep = {"return": 1, "steps": 3, "infos": [{}]}
+    assert episode_row(ev, 42, ep) == {"seed": 42, "percent": 33.333333, "absent": None}
+
+
+@pytest.mark.parametrize("shield", ["guard", "extra"])
+def test_deps_lists_providers_then_shield_once(tmp_path, capsys, shield):
+    from bundle_factory import make_bundle
+
+    root = make_bundle(tmp_path / "walker", write_receipt=False)
+    with (root / "graith.toml").open("a") as manifest:
+        manifest.write(f'''
+[[target.provider]]
+package = "extra"
+version = "1.0.0"
+import = "extra"
+source = "extra==1.0.0"
+
+[safety.shield]
+package = "{shield}"
+version = "1.0.0"
+import = "{shield}"
+source = "{shield}==1.0.0"
+''')
+    assert main(["deps", str(root)]) == 0
+    expected = ["graith-testenv==0.0.0", "extra==1.0.0"]
+    if shield == "guard":
+        expected.append("guard==1.0.0")
+    assert capsys.readouterr().out.splitlines() == expected
