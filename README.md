@@ -11,6 +11,8 @@
 
 [Quickstart](#quickstart) · [Results](#the-catalogue) · [What doesn't work yet](#what-doesnt-work-yet) · [Roadmap](ROADMAP.md) · [Contributing](#contributing) · [Discussions](https://github.com/orgs/darg-labs/discussions)
 
+**Integrations:** Gymnasium environments as evaluation targets · [haud](https://github.com/darg-labs/haud) rules as each bundle's safety envelope · policy kinds including `sb3-ppo`, `llm-planner` and `lerobot` (LeRobot not yet exercised) · an Agent Skill. **Contribute:** [robot learning](https://github.com/orgs/darg-labs/discussions/10) or [robot safety](https://github.com/orgs/darg-labs/discussions/11) track · [good first issues](https://github.com/darg-labs/graith/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/darg-labs/discussions/9)
+
 *graith* is Scots for gear or tackle: the kit for the job. It is an open
 format and a command-line tool that packages a robot skill as one versioned,
 verifiable bundle: the policy, the environment it targets, the safety envelope
