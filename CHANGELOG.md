@@ -26,6 +26,7 @@ Every number quoted here is listed in [`CLAIMS.md`](CLAIMS.md) with its receipt.
 
 - CI installs haud at its v0.2.0 release (`b27a77b`), the first with
   `haud.report`; the catalogue bundles keep their own pins.
+- `CITATION.cff` gives the documentation site as its `url`.
 
 ## [0.2.0] - 2026-12-24
 
