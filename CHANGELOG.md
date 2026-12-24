@@ -8,6 +8,8 @@ Every number quoted here is listed in [`CLAIMS.md`](CLAIMS.md) with its receipt.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
 ### Added
 
 - Bundles can carry a haud run report per evaluation; `graith verify` checks
@@ -39,6 +41,11 @@ Every number quoted here is listed in [`CLAIMS.md`](CLAIMS.md) with its receipt.
 - CI installs haud at its v0.2.0 release (`b27a77b`), the first with
   `haud.report`; the catalogue bundles keep their own pins.
 - `CITATION.cff` gives the documentation site as its `url`.
+- Tests cover metric aggregation (a reset's cost is left out of sums and
+  maxima; booleans, nested keys, missing inputs, zero denominators, empty
+  episodes and unknown aggregators), episode scaling and the order of a
+  bundle's dependencies, including a shield that is also a provider
+  (#21; [#42](https://github.com/darg-labs/graith/pull/42), thanks @VENKATESH7569).
 
 ## [0.2.0] - 2026-12-24
 
@@ -154,6 +161,7 @@ Darg Labs work.
 - Not on PyPI; install from source
   ([#12](https://github.com/darg-labs/graith/issues/12)).
 
-[Unreleased]: https://github.com/darg-labs/graith/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/darg-labs/graith/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/darg-labs/graith/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/darg-labs/graith/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/darg-labs/graith/releases/tag/v0.1.0
