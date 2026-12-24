@@ -21,6 +21,7 @@ Every number quoted here is listed in [`CLAIMS.md`](CLAIMS.md) with its receipt.
   the `graith/0.1` spec, the skill catalogue and cards, claims, roadmap and
   changelog, plus a Python API reference generated from the docstrings
   (MkDocs Material, `--strict`, deployed by `docs.yml`).
+- A "More from Darg Labs" section at the end of the README.
 
 ### Changed
 
