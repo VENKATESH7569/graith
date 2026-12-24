@@ -1,0 +1,124 @@
+site_name: graith
+site_description: An open format and command-line tool that packages a robot skill as one versioned, verifiable bundle, with its safety rules and evaluation evidence.
+site_url: https://darg-labs.github.io/graith/
+site_author: the Darg Labs contributors
+copyright: A Darg Labs project · Scotland, UK
+
+repo_name: darg-labs/graith
+repo_url: https://github.com/darg-labs/graith
+# Most pages are repository files served in place (extra.repo_pages);
+# hooks.py points each page's edit button at the real file.
+edit_uri: edit/main/
+
+# Serves extra.repo_pages and rewrites their relative links (see hooks.py).
+hooks:
+  - hooks.py
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - attr_list
+  - md_in_html
+  - tables
+  - def_list
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - ../src
+          options:
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: true
+            heading_level: 2
+            members_order: source
+            docstring_style: google
+            show_signature_annotations: true
+            separate_signature: true
+
+nav:
+  - Home: index.md
+  - Specification: spec.md
+  - Skill catalogue:
+      - skills/index.md
+      - haud-llm-planner-warehouse: skills/cards/haud-llm-planner-warehouse.md
+      - popgen-commute-ppo: skills/cards/popgen-commute-ppo.md
+      - rus-warehouse-scripted: skills/cards/rus-warehouse-scripted.md
+      - waremax-auction-dispatch: skills/cards/waremax-auction-dispatch.md
+  - Claims / Results: claims.md
+  - API reference:
+      - reference/index.md
+      - Bundles and manifests: reference/bundles.md
+      - Verification and review: reference/verify.md
+      - Evaluation and running: reference/evaluate.md
+      - Cards, SKILL.md and the index: reference/cards.md
+      - Command line: reference/cli.md
+  - Project:
+      - Roadmap: project/roadmap.md
+      - Changelog: project/changelog.md
+      - Contributing: project/contributing.md
+      - Code of conduct: project/code-of-conduct.md
+      - Security: project/security.md
+
+extra:
+  # Site path -> repository file or folder, served in place by hooks.py.
+  repo_pages:
+    index.md: README.md
+    assets: docs/assets
+    spec.md: docs/spec.md
+    claims.md: CLAIMS.md
+    skills/index.md: skills/INDEX.md
+    skills/cards: skills/cards
+    project/roadmap.md: ROADMAP.md
+    project/changelog.md: CHANGELOG.md
+    project/contributing.md: CONTRIBUTING.md
+    project/code-of-conduct.md: CODE_OF_CONDUCT.md
+    project/security.md: SECURITY.md
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/darg-labs/graith
+  generator: false

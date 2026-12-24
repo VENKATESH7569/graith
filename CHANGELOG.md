@@ -17,6 +17,10 @@ Every number quoted here is listed in [`CLAIMS.md`](CLAIMS.md) with its receipt.
   shield fallback against the bundle, and `eval` re-records it with haud's
   `RunRecorder` and diffs the totals (`eval --write` writes it). Older graith
   releases reject bundles that use the key (#41).
+- A documentation site at <https://darg-labs.github.io/graith/>: the README,
+  the `graith/0.1` spec, the skill catalogue and cards, claims, roadmap and
+  changelog, plus a Python API reference generated from the docstrings
+  (MkDocs Material, `--strict`, deployed by `docs.yml`).
 
 ### Changed
 

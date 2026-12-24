@@ -3,13 +3,14 @@
 **A robot skill isn't shipped until its safety rules and its evidence ship with it.**
 
 [![CI](https://github.com/darg-labs/graith/actions/workflows/ci.yml/badge.svg)](https://github.com/darg-labs/graith/actions/workflows/ci.yml)
+[![docs](https://github.com/darg-labs/graith/actions/workflows/docs.yml/badge.svg)](https://darg-labs.github.io/graith/)
 [![Skills eval](https://github.com/darg-labs/graith/actions/workflows/skills-eval.yml/badge.svg)](https://github.com/darg-labs/graith/actions/workflows/skills-eval.yml)
 [![Licence: MIT OR Apache-2.0](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Latest release](https://img.shields.io/github/v/release/darg-labs/graith?include_prereleases&sort=semver)](https://github.com/darg-labs/graith/releases)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/darg-labs/graith/badge)](https://scorecard.dev/viewer/?uri=github.com/darg-labs/graith)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
-[Quickstart](#quickstart) · [Results](#the-catalogue) · [What doesn't work yet](#what-doesnt-work-yet) · [Roadmap](ROADMAP.md) · [Contributing](#contributing) · [Discussions](https://github.com/orgs/darg-labs/discussions)
+[Docs](https://darg-labs.github.io/graith/) · [Quickstart](#quickstart) · [Results](#the-catalogue) · [What doesn't work yet](#what-doesnt-work-yet) · [Roadmap](ROADMAP.md) · [Contributing](#contributing) · [Discussions](https://github.com/orgs/darg-labs/discussions)
 
 **Integrations:** Gymnasium environments as evaluation targets · [haud](https://github.com/darg-labs/haud) rules as each bundle's safety envelope · policy kinds including `sb3-ppo`, `llm-planner` and `lerobot` (LeRobot not yet exercised) · an Agent Skill. **Contribute:** [robot learning](https://github.com/orgs/darg-labs/discussions/10) or [robot safety](https://github.com/orgs/darg-labs/discussions/11) track · [good first issues](https://github.com/darg-labs/graith/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/darg-labs/discussions/9)
 
