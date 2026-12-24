@@ -8,9 +8,33 @@ Every number quoted here is listed in [`CLAIMS.md`](CLAIMS.md) with its receipt.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+### Added
+
+- `graith eval PATH --json` prints the comparison as a list in evaluation
+  order: per metric the receipt and rerun summaries, the rerun-minus-receipt
+  mean, the largest per-episode difference, the tolerance and the pass flag,
+  plus `differing_seeds` for episode comparisons; skips carry `needs` and
+  errors carry `error`. The receipt format is unchanged
+  (#19; [#39](https://github.com/darg-labs/graith/pull/39), thanks @VENKATESH7569).
+
 ### Fixed
 
-- Reject `graith eval --write --limit` before running any evaluation episode.
+- `graith eval --write --limit` is rejected before any evaluation episode runs;
+  it used to run the evaluations first, and `--limit 0` slipped past the check
+  (#23; [#40](https://github.com/darg-labs/graith/pull/40), thanks @Ash1-gif).
+
+### Changed
+
+- Tests cover the `npz-mlp` policy loader: forward passes, activations, action
+  masking and error handling
+  (#20; [#38](https://github.com/darg-labs/graith/pull/38), thanks @dantebo3010).
+- README and CONTRIBUTING use the standard MIT OR Apache-2.0 wording; the
+  example skill bundles follow the code licence and say where their imported
+  pieces come from. The build requires hatchling 1.27 or later (the first
+  release that reads PEP 639 `license-files`), and CITATION.cff lists both
+  licences. CI uses newer GitHub Actions (#37).
 
 ## [0.1.0] - 2026-12-22
 
@@ -98,5 +122,6 @@ Darg Labs work.
 - Not on PyPI; install from source
   ([#12](https://github.com/darg-labs/graith/issues/12)).
 
-[Unreleased]: https://github.com/darg-labs/graith/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/darg-labs/graith/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/darg-labs/graith/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/darg-labs/graith/releases/tag/v0.1.0

@@ -6,7 +6,7 @@ rules), the evaluation receipts and a skill card, all pinned by SHA-256 in
 the tools.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 #: The format version this release reads and writes.
 SPEC = "graith/0.1"
