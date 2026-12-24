@@ -83,6 +83,7 @@ plugins:
 nav:
   - Home: index.md
   - Specification: spec.md
+  - Export to MLflow and W&B: tracking.md
   - Skill catalogue:
       - skills/index.md
       - haud-llm-planner-warehouse: skills/cards/haud-llm-planner-warehouse.md
@@ -110,6 +111,7 @@ extra:
     index.md: README.md
     assets: docs/assets
     spec.md: docs/spec.md
+    tracking.md: docs/tracking.md
     claims.md: CLAIMS.md
     skills/index.md: skills/INDEX.md
     skills/cards: skills/cards

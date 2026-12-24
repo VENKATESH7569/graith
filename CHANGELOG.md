@@ -22,6 +22,17 @@ Every number quoted here is listed in [`CLAIMS.md`](CLAIMS.md) with its receipt.
   changelog, plus a Python API reference generated from the docstrings
   (MkDocs Material, `--strict`, deployed by `docs.yml`).
 - A "More from Darg Labs" section at the end of the README.
+- `graith export PATH --to mlflow|wandb` logs each evaluation's receipt as
+  one experiment-tracker run: skill, evaluation, seeds, policy and source pins
+  as params; the manifest, receipt and haud report SHA-256 as tags; each
+  metric's mean, CI, n, min and max plus haud report totals as summary metrics;
+  per-episode metrics with the seed as the step; the receipt, haud report,
+  `graith.toml` and card as files. It re-runs nothing and refuses a bundle that
+  does not verify (`--force` tags it `graith.verified=false`). Optional extras
+  `graith[mlflow]` (mlflow-skinny, with a local sqlite store) and
+  `graith[wandb]` (offline by default; no account needed). Docs:
+  `docs/tracking.md`; example: `examples/export_receipts.py`; tested in CI
+  against a local MLflow store and an offline W&B run.
 
 ### Changed
 

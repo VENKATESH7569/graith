@@ -1,6 +1,6 @@
 # Evaluation and running
 
-`graith eval` and `graith run`: making the target environment, loading the policy payload, putting the haud shield in front of it, and summarising episodes.
+`graith eval`, `graith run` and `graith export`: making the target environment, loading the policy payload, putting the haud shield in front of it, summarising episodes, and logging receipts to MLflow or Weights & Biases.
 
 ::: graith.evaluate
 
@@ -11,3 +11,5 @@
 ::: graith.shield
 
 ::: graith.stats
+
+::: graith.tracking

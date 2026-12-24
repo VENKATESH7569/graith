@@ -27,6 +27,11 @@ keywords = ["robotics", "skills", "safety", "reproducibility", "gymnasium"]
 run = ["numpy>=1.24", "gymnasium>=1.0"]
 # Signed receipts (Ed25519, offline).
 sign = ["cryptography>=42"]
+# graith export --to mlflow: log receipts as MLflow runs. sqlalchemy and alembic
+# let mlflow-skinny use a local sqlite:/// store with no server.
+mlflow = ["mlflow-skinny>=2.12", "sqlalchemy>=2.0", "alembic>=1.13"]
+# graith export --to wandb: log receipts as W&B runs (offline unless told otherwise).
+wandb = ["wandb>=0.19.10"]
 dev = ["pytest>=8", "ruff>=0.6", "numpy>=1.24", "gymnasium>=1.0", "cryptography>=42"]
 
 [project.scripts]

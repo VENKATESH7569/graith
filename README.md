@@ -12,7 +12,7 @@
 
 [Docs](https://darg-labs.github.io/graith/) · [Quickstart](#quickstart) · [Results](#the-catalogue) · [What doesn't work yet](#what-doesnt-work-yet) · [Roadmap](ROADMAP.md) · [Contributing](#contributing) · [Discussions](https://github.com/orgs/darg-labs/discussions)
 
-**Integrations:** Gymnasium environments as evaluation targets · [haud](https://github.com/darg-labs/haud) rules as each bundle's safety envelope · policy kinds including `sb3-ppo`, `llm-planner` and `lerobot` (LeRobot not yet exercised) · an Agent Skill. **Contribute:** [robot learning](https://github.com/orgs/darg-labs/discussions/10) or [robot safety](https://github.com/orgs/darg-labs/discussions/11) track · [good first issues](https://github.com/darg-labs/graith/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/darg-labs/discussions/9)
+**Integrations:** Gymnasium environments as evaluation targets · [haud](https://github.com/darg-labs/haud) rules as each bundle's safety envelope · policy kinds including `sb3-ppo`, `llm-planner` and `lerobot` (LeRobot not yet exercised) · an Agent Skill · receipts exported to [MLflow and Weights & Biases](docs/tracking.md) (optional extras, offline). **Contribute:** [robot learning](https://github.com/orgs/darg-labs/discussions/10) or [robot safety](https://github.com/orgs/darg-labs/discussions/11) track · [good first issues](https://github.com/darg-labs/graith/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/darg-labs/discussions/9)
 
 *graith* is Scots for gear or tackle: the kit for the job. It is an open
 format and a command-line tool that packages a robot skill as one versioned,
@@ -139,6 +139,7 @@ The manifest has five parts (full reference: [docs/spec.md](docs/spec.md)):
 | `graith index DIR` | build `index.json`, `INDEX.md` and `cards/` for a folder of bundles |
 | `graith fingerprint ENV_ID` | print the `[target.spaces]` table for an environment |
 | `graith deps PATH` | print the pinned pip requirements for a bundle's target and shield |
+| `graith export PATH --to mlflow\|wandb` | log each evaluation's receipt as one tracker run (params, hashes, summary and per-seed metrics, haud report totals, the receipt files) after `verify`; MLflow to any tracking URI (a local `sqlite:///` store works), W&B offline unless told otherwise. Optional extras `graith[mlflow]`, `graith[wandb]`; see [docs/tracking.md](docs/tracking.md) |
 | `graith keygen` / `graith sign PATH --key K` | make an Ed25519 key pair and sign a bundle's manifest; `verify --pubkey` checks it |
 
 ### Agent skills
@@ -204,9 +205,10 @@ transparency log is [#2](https://github.com/darg-labs/graith/issues/2).
 
 | Path | What |
 |---|---|
-| `src/graith/` | the package: `manifest.py` (schema and semantic checks), `verify.py`, `scan.py`, `evaluate.py`, `policies.py`, `shield.py`, `envs.py`, `pack.py`, `sign.py`, `index.py`, `cli.py`, and the JSON Schemas in `schema/` |
+| `src/graith/` | the package: `manifest.py` (schema and semantic checks), `verify.py`, `scan.py`, `evaluate.py`, `policies.py`, `shield.py`, `envs.py`, `pack.py`, `sign.py`, `index.py`, `tracking.py`, `cli.py`, and the JSON Schemas in `schema/` |
 | `skills/` | the catalogue: four bundles, the generated index and rendered cards |
-| `docs/` | [the `graith/0.1` spec](docs/spec.md) and the banner |
+| `docs/` | [the `graith/0.1` spec](docs/spec.md), [tracker export](docs/tracking.md) and the banner |
+| `examples/` | `export_receipts.py`: the catalogue to a local MLflow store and offline W&B runs |
 | `tests/` | pytest: schema, hashing, deterministic packing, verify failure modes, eval and the shield on a fake environment, scan, signing, the catalogue |
 | `tools/` | the source cross-check and the haud LLM receipt importer |
 | `CLAIMS.md` | each number, its receipt and the command that regenerates it |

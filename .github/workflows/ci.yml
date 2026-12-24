@@ -31,9 +31,27 @@ jobs:
         if: matrix.python == '3.12'
         run: pip install "$HAUD"
       - name: Ruff
-        run: ruff check src tests tools
+        run: ruff check src tests tools examples
       - name: Pytest
         run: pytest -q
+
+  trackers:
+    name: graith export to MLflow (local sqlite) and W&B (offline)
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      WANDB_SILENT: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install graith with both tracker extras
+        run: pip install -e ".[dev,mlflow,wandb]"
+      - name: Tracker tests (no account, key or network)
+        run: pytest -q tests/test_tracking.py
+      - name: Example (the catalogue to MLflow and offline W&B)
+        run: python examples/export_receipts.py --out "$RUNNER_TEMP/tracking"
 
   verify-skills:
     name: graith verify on every bundle in skills/

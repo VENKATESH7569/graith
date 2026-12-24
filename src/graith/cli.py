@@ -328,6 +328,28 @@ def cmd_sign(a) -> int:
     return 0
 
 
+def cmd_export(a) -> int:
+    from graith.tracking import ExportError, export
+
+    b = open_bundle(a.path)
+    if a.to == "mlflow":
+        kw = {"tracking_uri": a.tracking_uri, "experiment": a.experiment or "graith", "run_name": a.run_name}
+    else:
+        kw = {"project": a.project, "entity": a.entity, "mode": a.mode, "directory": a.dir,
+              "run_name": a.run_name}
+    try:
+        ids = export(b, a.to, eval_id=a.id, force=a.force, **kw)
+    except ExportError as e:
+        print(f"graith: {e}", file=sys.stderr)
+        return 1
+    if a.json:
+        print(json.dumps({"tracker": a.to, "runs": ids}))
+    else:
+        for i in ids:
+            print(f"{a.to} run {i}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="graith", description=f"Robot skill bundles ({SPEC}).")
     p.add_argument("--version", action="version", version=f"graith {__version__} ({SPEC})")
@@ -384,6 +406,23 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--force", action="store_true", help="run despite high scan findings")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_run)
+
+    s = sub.add_parser("export", help="log the receipts to an experiment tracker (MLflow or W&B)")
+    s.add_argument("path")
+    s.add_argument("--to", required=True, choices=["mlflow", "wandb"])
+    s.add_argument("--id", help="only this evaluation")
+    s.add_argument("--run-name", help="run name (default: <skill>-<version>/<evaluation>)")
+    s.add_argument("--force", action="store_true", help="export even if verify fails (tagged graith.verified=false)")
+    s.add_argument("--json", action="store_true")
+    g = s.add_argument_group("MLflow")
+    g.add_argument("--tracking-uri", help="MLflow tracking URI (default: MLFLOW_TRACKING_URI or MLflow's default)")
+    g.add_argument("--experiment", help="MLflow experiment name (default: graith)")
+    g = s.add_argument_group("Weights & Biases")
+    g.add_argument("--project", default="graith")
+    g.add_argument("--entity")
+    g.add_argument("--mode", choices=["offline", "online"], help="default: WANDB_MODE, else offline")
+    g.add_argument("--dir", help="where W&B writes its run folder (default: ./wandb)")
+    s.set_defaults(fn=cmd_export)
 
     s = sub.add_parser("card", help="render the skill card as markdown")
     s.add_argument("path")
